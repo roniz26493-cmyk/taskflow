@@ -1,0 +1,41 @@
+{
+  "title": "Final Project – Task Management App",
+  "isStarred": false,
+  "labels": [
+    { "id": "l100", "title": "design", "color": "orange" },
+    { "id": "l101", "title": "UI", "color": "gold" },
+    { "id": "l102", "title": "frontend", "color": "blue" },
+    { "id": "l103", "title": "database", "color": "purple" },
+    { "id": "l104", "title": "backend", "color": "green" },
+    { "id": "l105", "title": "security", "color": "red" }
+  ],
+  "members": [{ "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" }],
+  "groups": [
+    {
+      "id": "G100",
+      "title": "Backlog-Server",
+      "tasks": [
+        {
+          "id": "T100",
+          "title": "define task data model",
+          "dueDate": "2026-11-24",
+          "labelIds": ["l100"],
+          "memberIds": ["M100"]
+        }
+      ]
+    },
+    {
+      "id": "G101",
+      "title": "Backlog-Client",
+      "tasks": [
+        {
+          "id": "T101",
+          "title": "Build Board Layout",
+          "dueDate": "2026-11-24",
+          "labelIds": ["l102"],
+          "memberIds": ["M100"]
+        }
+      ]
+    }
+  ]
+}
