@@ -32,7 +32,7 @@ export function RootCmp() {
           </Route>
         </Routes>
       </main>
-      <AppFooter />
+      {!isBoardPage && <AppFooter />}
     </div>
   );
 }

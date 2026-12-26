@@ -24,4 +24,12 @@
   --text-subtle: #44546f;
   --overdue: #c9372c;
   --avatar-bg: #dfe1e6;
+  --primary: #0c66e4;
+  --primary-hover: #0055cc;
+  --danger: #c9372c;
+  --danger-hover: #ae2e24;
+  --subtle-hover: #091e4224;
+  --focus: #388bff;
+  --app-header-bg: #1d2125;
+  --app-header-height: 48px;
 }

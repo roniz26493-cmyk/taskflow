@@ -2,7 +2,9 @@
     display: flex;
     flex-direction: column;
     gap: .5rem;
+    min-height: 0;
     margin: 0;
+    padding: 2px;
     overflow-y: auto;
 }
 
@@ -14,6 +16,7 @@
 }
 
 .task-preview {
+    position: relative;
     padding: .5rem .75rem;
     border-radius: 8px;
     background-color: var(--card-bg);
@@ -21,13 +24,31 @@
     font-size: .875rem;
     cursor: pointer;
 
-    &:hover {
-        outline: 2px solid #388bff;
+    &:hover,
+    &:focus-visible {
+        outline: 2px solid var(--focus);
     }
 
     .task-title {
         margin: 0;
+        padding-inline-end: 1.2rem;
         word-break: break-word;
+    }
+
+    .task-edit-icon {
+        position: absolute;
+        top: .4rem;
+        right: .4rem;
+        display: flex;
+        padding: .25rem;
+        border-radius: 50%;
+        background-color: var(--card-bg);
+        color: var(--text-subtle);
+        opacity: 0;
+    }
+
+    &:hover .task-edit-icon {
+        opacity: 1;
     }
 }
 
@@ -45,6 +66,7 @@
         font-size: .7rem;
         font-weight: 600;
         line-height: 16px;
+        text-shadow: 0 0 2px #0006;
     }
 }
 
@@ -57,8 +79,14 @@
     font-size: .75rem;
     color: var(--text-subtle);
 
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: .25rem;
+    }
+
     .badge-due.overdue {
-        padding: 0 4px;
+        padding: 1px 4px;
         border-radius: 3px;
         background-color: var(--overdue);
         color: #fff;
@@ -83,4 +111,102 @@
     font-size: .65rem;
     font-weight: 700;
     object-fit: cover;
+}
+
+/* Inline card editor */
+.task-edit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: .5rem;
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    box-shadow: 0 0 0 2px var(--focus);
+    font-size: .8rem;
+
+    .task-edit-title {
+        width: 100%;
+        padding: .25rem .4rem;
+        border: none;
+        border-radius: 4px;
+        font: inherit;
+        font-size: .875rem;
+        resize: vertical;
+
+        &:focus {
+            outline: 1px solid var(--gray1);
+        }
+    }
+
+    .task-edit-labels {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        border: none;
+
+        & legend {
+            margin-bottom: .25rem;
+            color: var(--text-subtle);
+            font-weight: 600;
+        }
+    }
+
+    .label-option {
+        margin: 0;
+        padding: .15rem .5rem;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        font: inherit;
+        font-size: .7rem;
+        font-weight: 600;
+        text-shadow: 0 0 2px #0006;
+        opacity: .45;
+        cursor: pointer;
+
+        &:hover {
+            opacity: .75;
+        }
+
+        &.selected {
+            opacity: 1;
+            outline: 2px solid var(--group-text);
+            outline-offset: 1px;
+        }
+    }
+
+    .task-edit-date {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem;
+        color: var(--text-subtle);
+        font-weight: 600;
+
+        & input {
+            padding: .2rem .3rem;
+            border: 1px solid var(--gray1);
+            border-radius: 4px;
+            font: inherit;
+        }
+    }
+
+    .btn-task-delete {
+        margin-inline-start: auto;
+
+        &:hover {
+            color: var(--danger);
+        }
+    }
+}
+
+/* Inside a card (a scrolling list), show the confirmation in place so it is not cut off */
+.task-edit .confirm-box {
+    position: static;
+    width: auto;
+    padding: .5rem;
+    box-shadow: 0 0 0 1px var(--gray1);
 }

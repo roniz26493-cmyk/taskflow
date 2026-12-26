@@ -1,0 +1,55 @@
+/* Shared button styles. The .btn class overrides the starter's global button style. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    margin: 0;
+    padding: .4rem .75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .15s;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 1px;
+    }
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+
+    &:hover {
+        background-color: var(--primary-hover);
+    }
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: #fff;
+
+    &:hover {
+        background-color: var(--danger-hover);
+    }
+}
+
+.btn-subtle:hover,
+.btn-icon:hover {
+    background-color: var(--subtle-hover);
+}
+
+.btn-icon {
+    padding: .4rem;
+    color: var(--text-subtle);
+}

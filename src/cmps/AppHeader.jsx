@@ -3,6 +3,8 @@ import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import { showErrorMsg, showSuccessMsg } from "../services/event-bus.service";
 import { logout } from "../store/actions/user.actions";
+import { IconBoard } from "./Icons";
+import { MemberAvatar } from "./MemberAvatar";
 
 export function AppHeader() {
   const user = useSelector((storeState) => storeState.userModule.user);
@@ -21,23 +23,22 @@ export function AppHeader() {
   return (
     <header className="app-header full">
       <nav>
-        <NavLink to="/" className="logo">
-          TaskFlow
-        </NavLink>
-        <NavLink to="board">Boards</NavLink>
+        <Link to="/" className="logo">
+          <IconBoard /> TaskFlow
+        </Link>
+        <NavLink to="board" end>Boards</NavLink>
         {!user && (
           <NavLink to="auth/login" className="login-link">
-            Login
+            Log in
           </NavLink>
         )}
         {user && (
           <div className="user-info">
-            <Link to={`user/${user._id}`}>
-              {user.imgUrl && <img src={user.imgUrl} />}
+            <Link to={`user/${user._id}`} className="user-link">
+              <MemberAvatar member={user} />
               {user.fullname}
             </Link>
-            <span className="score">{user.score?.toLocaleString()}</span>
-            <button onClick={onLogout}>logout</button>
+            <button className="btn btn-subtle" onClick={onLogout}>Log out</button>
           </div>
         )}
       </nav>

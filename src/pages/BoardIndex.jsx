@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 
@@ -7,14 +7,18 @@ import { showErrorMsg } from '../services/event-bus.service'
 
 export function BoardIndex() {
   var boards = useSelector(storeState => storeState.boardModule.boards)
+  var [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    loadBoards().catch(() => showErrorMsg('Cannot load boards'))
+    loadBoards()
+      .catch(() => showErrorMsg('Cannot load boards'))
+      .finally(() => setIsLoading(false))
   }, [])
 
   return (
     <section className="board-index">
       <h2>Your boards</h2>
+      {!isLoading && !boards.length && <p className="board-index-empty">No boards yet.</p>}
       <ul className="board-list">
         {boards.map(board => (
           <li key={board._id}>

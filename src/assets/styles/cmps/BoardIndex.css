@@ -1,5 +1,13 @@
 .board-index {
-    padding-block: 1.5rem;
+    padding-block: 2rem;
+
+    & h2 {
+        font-size: 1.1rem;
+    }
+
+    .board-index-empty {
+        color: var(--text-subtle);
+    }
 
     .board-list {
         display: grid;
@@ -14,13 +22,15 @@
         height: 100px;
         padding: .6rem .8rem;
         border-radius: 8px;
+        box-shadow: var(--card-shadow);
 
         color: var(--board-text);
         font-weight: 700;
+        transition: filter .15s;
 
         &:hover {
             text-decoration: none;
-            filter: brightness(.9);
+            filter: brightness(.88);
         }
     }
 
