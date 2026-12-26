@@ -23,6 +23,8 @@
         padding: .6rem .8rem;
         border-radius: 8px;
         box-shadow: var(--card-shadow);
+        /* Used when the board has no style.backgroundColor */
+        background-color: var(--board-default-bg);
 
         color: var(--board-text);
         font-weight: 700;

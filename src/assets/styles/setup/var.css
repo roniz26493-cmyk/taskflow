@@ -17,6 +17,7 @@
 
   /* Board (Trello-like) */
   --board-text: #fff;
+  --board-default-bg: #0079bf;
   --group-bg: #f1f2f4;
   --group-text: #172b4d;
   --card-bg: #fff;

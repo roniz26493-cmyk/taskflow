@@ -2,6 +2,9 @@ import { storageService } from '../async-storage.service'
 import boardsData from '../../data/board.json'
 import { makeId, saveToStorage, loadFromStorage } from '../util.service'
 const STORAGE_KEY = 'board'
+// Bump this when new demo boards are added to board.json
+const DEMO_VERSION_KEY = 'boardDemoVersion'
+const DEMO_VERSION = 1
 
 export const boardService = {
     query,
@@ -18,7 +21,7 @@ export const boardService = {
     addTask,
 }
 
-// Seed the demo boards once, before any query or getById
+// Seed the demo boards (or upgrade older saved data) before any query or getById
 _createBoards()
 
 // Board writes run one after the other. Without this, two quick changes
@@ -146,6 +149,37 @@ function _getGroup(board, groupId) {
 
 function _createBoards() {
     var boards = loadFromStorage(STORAGE_KEY)
-    if (boards && boards.length) return
-    saveToStorage(STORAGE_KEY, boardsData)
+
+    // Fresh browser: save all the demo boards
+    if (!boards || !boards.length) {
+        saveToStorage(STORAGE_KEY, boardsData)
+        saveToStorage(DEMO_VERSION_KEY, DEMO_VERSION)
+        return
+    }
+
+    var savedVersion = loadFromStorage(DEMO_VERSION_KEY) || 0
+    if (savedVersion >= DEMO_VERSION) return
+
+    // Saved data from an older version of the app.
+    // Keep every existing board and task, only fill in missing fields
+    // and add the demo boards that are not there yet.
+    var existingIds = boards.map(board => board._id)
+    var existingTitles = boards.map(board => board.title)
+    // A demo board with the same title as a saved board is an older copy of it - skip it
+    var newDemoBoards = boardsData.filter(demoBoard =>
+        !existingIds.includes(demoBoard._id) && !existingTitles.includes(demoBoard.title)
+    )
+    var upgradedBoards = boards.map(_addMissingFields)
+    saveToStorage(STORAGE_KEY, [...upgradedBoards, ...newDemoBoards])
+    saveToStorage(DEMO_VERSION_KEY, DEMO_VERSION)
+}
+
+// Adds default values only for fields the saved board does not have
+function _addMissingFields(board) {
+    var fullBoard = { ...getEmptyBoard(), ...board }
+    fullBoard.groups = fullBoard.groups.map(group => {
+        var tasks = (group.tasks || []).map(task => ({ ...getEmptyTask(), ...task }))
+        return { ...getEmptyGroup(), ...group, tasks }
+    })
+    return fullBoard
 }
