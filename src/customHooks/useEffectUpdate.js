@@ -11,5 +11,7 @@ export const useEffectUpdate = (callBack, dependencies) => {
             return
         }
         callBack()
+        // Generic hook: the caller controls the dependency list
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, dependencies)
 }

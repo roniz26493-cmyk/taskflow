@@ -79,6 +79,7 @@ function saveLoggedinUser(user) {
 
 // To quickly create an admin user, uncomment the next line
 // _createAdmin()
+// eslint-disable-next-line no-unused-vars
 async function _createAdmin() {
     const user = {
         username: 'admin',
@@ -88,6 +89,6 @@ async function _createAdmin() {
         score: 10000,
     }
 
-    const newUser = await storageService.post('user', userCred)
+    const newUser = await storageService.post('user', user)
     console.log('newUser: ', newUser)
 }

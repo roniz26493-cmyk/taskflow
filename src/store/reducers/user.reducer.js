@@ -43,11 +43,12 @@ export function userReducer(state = initialState, action) {
         case SET_USERS:
             newState = { ...state, users: action.users }
             break
-        case SET_SCORE:
+        case SET_SCORE: {
             const user = { ...state.user, score: action.score }
             newState = { ...state, user }
             userService.saveLoggedinUser(user)
             break
+        }
         default:
     }
     // For debug:
