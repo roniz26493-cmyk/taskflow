@@ -16,6 +16,7 @@ export async function loadBoard(boardId) {
     try {
         const board = await boardService.getById(boardId)
         store.dispatch(getCmdSetBoard(board))
+        return board
     } catch (err) {
         console.log('Cannot load board', err)
         throw err
@@ -54,6 +55,60 @@ export async function updateBoard(board) {
     }
 }
 
+// Groups
+
+// Adds a new group (no id) or updates an existing one
+export async function saveGroup(boardId, group) {
+    try {
+        var savedBoard = await boardService.saveGroup(boardId, group)
+        store.dispatch(getCmdUpdateBoard(savedBoard))
+        return savedBoard
+    } catch (err) {
+        console.log('Cannot save group', err)
+        throw err
+    }
+}
+
+export async function removeGroup(boardId, groupId) {
+    try {
+        var savedBoard = await boardService.removeGroup(boardId, groupId)
+        store.dispatch(getCmdUpdateBoard(savedBoard))
+        return savedBoard
+    } catch (err) {
+        console.log('Cannot remove group', err)
+        throw err
+    }
+}
+
+// Tasks
+
+// Adds a new task (no id) or updates an existing one
+export async function saveTask(boardId, groupId, task) {
+    try {
+        var savedBoard = await boardService.saveTask(boardId, groupId, task)
+        store.dispatch(getCmdUpdateBoard(savedBoard))
+        return savedBoard
+    } catch (err) {
+        console.log('Cannot save task', err)
+        throw err
+    }
+}
+
+export async function removeTask(boardId, groupId, taskId) {
+    try {
+        var savedBoard = await boardService.removeTask(boardId, groupId, taskId)
+        store.dispatch(getCmdUpdateBoard(savedBoard))
+        return savedBoard
+    } catch (err) {
+        console.log('Cannot remove task', err)
+        throw err
+    }
+}
+
+export function addTask(boardId, groupId, title) {
+    return saveTask(boardId, groupId, { title })
+}
+
 // Command Creators:
 function getCmdSetBoards(boards) {
     return { type: SET_BOARDS, boards }
@@ -69,14 +124,4 @@ function getCmdAddBoard(board) {
 }
 function getCmdUpdateBoard(board) {
     return { type: UPDATE_BOARD, board }
-}
-export async function addTask(boardId, groupId, title) {
-    try {
-        var savedBoard = await boardService.addTask(boardId, groupId, title)
-        store.dispatch(getCmdUpdateBoard(savedBoard))
-        return savedBoard
-    } catch (err) {
-        console.log('Cannot add task', err)
-        throw err
-    }
 }

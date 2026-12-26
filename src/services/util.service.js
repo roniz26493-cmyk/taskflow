@@ -50,3 +50,17 @@ export function loadFromStorage(key) {
     const data = localStorage.getItem(key)
     return (data) ? JSON.parse(data) : undefined
 }
+
+// "Roni Zabatani" -> "RZ"
+export function getInitials(fullname = '') {
+    var words = fullname.trim().split(' ').filter(word => word)
+    var initials = words.slice(0, 2).map(word => word[0].toUpperCase())
+    return initials.join('')
+}
+
+// "2027-01-05" -> "Jan 5"
+export function formatShortDate(dateStr) {
+    if (!dateStr) return ''
+    var date = new Date(dateStr)
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}

@@ -1,7 +1,8 @@
-import { Routes, Route } from "react-router";
+import { Routes, Route, useMatch } from "react-router";
 
 import { HomePage } from "./pages/HomePage";
 import { BoardIndex } from "./pages/BoardIndex.jsx";
+import { BoardDetails } from "./pages/BoardDetails.jsx";
 import { UserDetails } from "./pages/UserDetails";
 
 import { AppHeader } from "./cmps/AppHeader";
@@ -10,16 +11,20 @@ import { UserMsg } from "./cmps/UserMsg.jsx";
 import { LoginSignup, Login, Signup } from "./pages/LoginSignup.jsx";
 
 export function RootCmp() {
+  // The board page uses the full screen width (no side gutters)
+  var isBoardPage = useMatch("/board/:boardId");
+
   return (
     <div className="main-container">
       <AppHeader />
       <UserMsg />
 
-      <main>
+      <main className={isBoardPage ? "full" : ""}>
         <Routes>
           <Route path="" element={<HomePage />} />
 
           <Route path="board" element={<BoardIndex />} />
+          <Route path="board/:boardId" element={<BoardDetails />} />
           <Route path="user/:id" element={<UserDetails />} />
           <Route path="auth" element={<LoginSignup />}>
             <Route path="login" element={<Login />} />

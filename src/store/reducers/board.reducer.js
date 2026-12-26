@@ -12,9 +12,9 @@ const initialState = {
 export function boardReducer(state = initialState, action) {
     var newState = state
     var boards
+    var board
     switch (action.type) {
         case SET_BOARDS:
-            console.log('3. reducer builds new state')
             newState = { ...state, boards: action.boards }
             break
         case SET_BOARD:
@@ -22,14 +22,17 @@ export function boardReducer(state = initialState, action) {
             break
         case REMOVE_BOARD:
             boards = state.boards.filter(board => board._id !== action.boardId)
-            newState = { ...state, boards }
+            board = (state.board && state.board._id === action.boardId) ? null : state.board
+            newState = { ...state, boards, board }
             break
         case ADD_BOARD:
             newState = { ...state, boards: [...state.boards, action.board] }
             break
         case UPDATE_BOARD:
             boards = state.boards.map(board => (board._id === action.board._id) ? action.board : board)
-            newState = { ...state, boards }
+            // Keep the currently open board in sync as well
+            board = (state.board && state.board._id === action.board._id) ? action.board : state.board
+            newState = { ...state, boards, board }
             break
         default:
     }

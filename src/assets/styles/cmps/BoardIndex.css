@@ -1,0 +1,33 @@
+.board-index {
+    padding-block: 1.5rem;
+
+    .board-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 1rem;
+        margin: 0;
+    }
+
+    .board-tile {
+        position: relative;
+        display: block;
+        height: 100px;
+        padding: .6rem .8rem;
+        border-radius: 8px;
+
+        color: var(--board-text);
+        font-weight: 700;
+
+        &:hover {
+            text-decoration: none;
+            filter: brightness(.9);
+        }
+    }
+
+    .board-tile-star {
+        position: absolute;
+        right: .6rem;
+        bottom: .4rem;
+        color: #f2d600;
+    }
+}

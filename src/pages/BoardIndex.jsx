@@ -1,31 +1,34 @@
-import { useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useEffect } from 'react'
+import { useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
 
-import { loadBoards, addTask } from "../store/actions/board.actions";
+import { loadBoards } from '../store/actions/board.actions'
+import { showErrorMsg } from '../services/event-bus.service'
 
 export function BoardIndex() {
-  const boards = useSelector((storeState) => storeState.boardModule.boards);
+  var boards = useSelector(storeState => storeState.boardModule.boards)
 
   useEffect(() => {
-    loadBoards();
-  }, []);
+    loadBoards().catch(() => showErrorMsg('Cannot load boards'))
+  }, [])
 
   return (
     <section className="board-index">
-      <h2>Boards</h2>
-      <ul>
-        {boards.map((board) => (
+      <h2>Your boards</h2>
+      <ul className="board-list">
+        {boards.map(board => (
           <li key={board._id}>
-            {board.title}
-            <span> ({board.groups[0].tasks.length} tasks in first group)</span>
-            <button
-              onClick={() => addTask(board._id, board.groups[0].id, "New task")}
+            <Link
+              to={`/board/${board._id}`}
+              className="board-tile"
+              style={{ backgroundColor: board.style?.backgroundColor }}
             >
-              Test add task
-            </button>
+              <span className="board-tile-title">{board.title}</span>
+              {board.isStarred && <span className="board-tile-star" title="Starred">★</span>}
+            </Link>
           </li>
         ))}
       </ul>
     </section>
-  );
+  )
 }

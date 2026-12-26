@@ -14,4 +14,14 @@
 
   --success: rgb(41, 189, 73);
   --error: rgb(216, 59, 59);
+
+  /* Board (Trello-like) */
+  --board-text: #fff;
+  --group-bg: #f1f2f4;
+  --group-text: #172b4d;
+  --card-bg: #fff;
+  --card-shadow: 0 1px 1px #091e4240, 0 0 1px #091e424f;
+  --text-subtle: #44546f;
+  --overdue: #c9372c;
+  --avatar-bg: #dfe1e6;
 }

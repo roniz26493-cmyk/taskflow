@@ -1,0 +1,44 @@
+.board-details {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 7rem);
+    background-color: var(--clr4);
+
+    &.board-msg {
+        align-items: center;
+        justify-content: center;
+        background-color: transparent;
+    }
+}
+
+.board-header {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem 1rem;
+    background-color: #0000003d;
+    color: var(--board-text);
+
+    .board-title {
+        margin: 0;
+        font-size: 1.15rem;
+    }
+
+    .btn-star {
+        border: none;
+        background: none;
+        color: inherit;
+        font-size: 1.1rem;
+        cursor: pointer;
+
+        &.starred {
+            color: #f2d600;
+        }
+    }
+
+    .board-members {
+        display: flex;
+        gap: 2px;
+        margin: 0 0 0 auto;
+    }
+}

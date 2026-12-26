@@ -22,7 +22,7 @@ export function AppHeader() {
     <header className="app-header full">
       <nav>
         <NavLink to="/" className="logo">
-          E2E Demo
+          TaskFlow
         </NavLink>
         <NavLink to="board">Boards</NavLink>
         {!user && (

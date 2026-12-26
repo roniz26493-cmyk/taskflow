@@ -1,41 +1,275 @@
-{
-  "title": "Final Project – Task Management App",
-  "isStarred": false,
-  "labels": [
-    { "id": "l100", "title": "design", "color": "orange" },
-    { "id": "l101", "title": "UI", "color": "gold" },
-    { "id": "l102", "title": "frontend", "color": "blue" },
-    { "id": "l103", "title": "database", "color": "purple" },
-    { "id": "l104", "title": "backend", "color": "green" },
-    { "id": "l105", "title": "security", "color": "red" }
-  ],
-  "members": [{ "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" }],
-  "groups": [
-    {
-      "id": "G100",
-      "title": "Backlog-Server",
-      "tasks": [
-        {
-          "id": "T100",
-          "title": "define task data model",
-          "dueDate": "2026-11-24",
-          "labelIds": ["l100"],
-          "memberIds": ["M100"]
-        }
-      ]
-    },
-    {
-      "id": "G101",
-      "title": "Backlog-Client",
-      "tasks": [
-        {
-          "id": "T101",
-          "title": "Build Board Layout",
-          "dueDate": "2026-11-24",
-          "labelIds": ["l102"],
-          "memberIds": ["M100"]
-        }
-      ]
-    }
-  ]
-}
+[
+  {
+    "_id": "b101",
+    "title": "Final Project – Task Management App",
+    "isStarred": true,
+    "createdAt": 1763971200000,
+    "createdBy": { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
+    "style": { "backgroundColor": "#0079bf" },
+    "labels": [
+      { "id": "l100", "title": "design", "color": "#ff9f1a" },
+      { "id": "l101", "title": "UI", "color": "#f2d600" },
+      { "id": "l102", "title": "frontend", "color": "#0079bf" },
+      { "id": "l103", "title": "database", "color": "#c377e0" },
+      { "id": "l104", "title": "backend", "color": "#61bd4f" },
+      { "id": "l105", "title": "security", "color": "#eb5a46" }
+    ],
+    "members": [
+      { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
+      { "_id": "M101", "fullname": "Dana Levi", "imgUrl": "" },
+      { "_id": "M102", "fullname": "Yossi Cohen", "imgUrl": "" }
+    ],
+    "groups": [
+      {
+        "id": "G100",
+        "title": "Backlog-Server",
+        "tasks": [
+          {
+            "id": "T100",
+            "title": "define task data model",
+            "description": "Board, group and task entities with labels and members.",
+            "dueDate": "2026-11-24",
+            "labelIds": ["l100"],
+            "memberIds": ["M100"]
+          },
+          {
+            "id": "T102",
+            "title": "Set up Express server",
+            "description": "",
+            "dueDate": "2027-01-05",
+            "labelIds": ["l104"],
+            "memberIds": ["M102"]
+          },
+          {
+            "id": "T103",
+            "title": "Connect MongoDB",
+            "description": "Board collection, CRUD through the board service.",
+            "dueDate": "",
+            "labelIds": ["l103", "l104"],
+            "memberIds": []
+          },
+          {
+            "id": "T104",
+            "title": "Add authentication",
+            "description": "",
+            "dueDate": "",
+            "labelIds": ["l105"],
+            "memberIds": ["M101", "M102"]
+          }
+        ]
+      },
+      {
+        "id": "G101",
+        "title": "Backlog-Client",
+        "tasks": [
+          {
+            "id": "T101",
+            "title": "Build Board Layout",
+            "description": "Horizontal list of groups like Trello.",
+            "dueDate": "2026-11-24",
+            "labelIds": ["l102"],
+            "memberIds": ["M100"]
+          },
+          {
+            "id": "T105",
+            "title": "Task preview card",
+            "description": "",
+            "dueDate": "2026-12-30",
+            "labelIds": ["l101", "l102"],
+            "memberIds": ["M101"]
+          },
+          {
+            "id": "T106",
+            "title": "Drag and drop tasks",
+            "description": "",
+            "dueDate": "",
+            "labelIds": ["l102"],
+            "memberIds": []
+          }
+        ]
+      },
+      {
+        "id": "G102",
+        "title": "In Progress",
+        "tasks": [
+          {
+            "id": "T107",
+            "title": "Redux store for boards",
+            "description": "Actions, reducer and service functions for groups and tasks.",
+            "dueDate": "2026-12-28",
+            "labelIds": ["l102"],
+            "memberIds": ["M100"]
+          },
+          {
+            "id": "T108",
+            "title": "Design color palette",
+            "description": "",
+            "dueDate": "",
+            "labelIds": ["l100", "l101"],
+            "memberIds": ["M101"]
+          }
+        ]
+      },
+      {
+        "id": "G103",
+        "title": "Done",
+        "tasks": [
+          {
+            "id": "T109",
+            "title": "Project setup with Vite",
+            "description": "",
+            "dueDate": "2026-11-14",
+            "labelIds": [],
+            "memberIds": ["M100"]
+          },
+          {
+            "id": "T110",
+            "title": "Write project README",
+            "description": "",
+            "dueDate": "",
+            "labelIds": [],
+            "memberIds": []
+          }
+        ]
+      }
+    ],
+    "activities": []
+  },
+  {
+    "_id": "b102",
+    "title": "Personal Portfolio Website",
+    "isStarred": false,
+    "createdAt": 1764576000000,
+    "createdBy": { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
+    "style": { "backgroundColor": "#519839" },
+    "labels": [
+      { "id": "l200", "title": "content", "color": "#00c2e0" },
+      { "id": "l201", "title": "design", "color": "#ff9f1a" },
+      { "id": "l202", "title": "deploy", "color": "#61bd4f" },
+      { "id": "l203", "title": "urgent", "color": "#eb5a46" }
+    ],
+    "members": [{ "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" }],
+    "groups": [
+      {
+        "id": "G200",
+        "title": "Ideas",
+        "tasks": [
+          {
+            "id": "T200",
+            "title": "Dark mode toggle",
+            "description": "",
+            "dueDate": "",
+            "labelIds": ["l201"],
+            "memberIds": []
+          },
+          {
+            "id": "T201",
+            "title": "Blog section",
+            "description": "Short posts about projects from the course.",
+            "dueDate": "",
+            "labelIds": ["l200"],
+            "memberIds": []
+          }
+        ]
+      },
+      {
+        "id": "G201",
+        "title": "To Do",
+        "tasks": [
+          {
+            "id": "T202",
+            "title": "Write About Me page",
+            "description": "",
+            "dueDate": "2027-01-10",
+            "labelIds": ["l200"],
+            "memberIds": ["M100"]
+          },
+          {
+            "id": "T203",
+            "title": "Add TaskFlow to projects",
+            "description": "",
+            "dueDate": "2027-01-20",
+            "labelIds": ["l200", "l203"],
+            "memberIds": ["M100"]
+          }
+        ]
+      },
+      {
+        "id": "G202",
+        "title": "Done",
+        "tasks": [
+          {
+            "id": "T204",
+            "title": "Buy domain name",
+            "description": "",
+            "dueDate": "2026-12-01",
+            "labelIds": ["l202"],
+            "memberIds": ["M100"]
+          }
+        ]
+      }
+    ],
+    "activities": []
+  },
+  {
+    "_id": "b103",
+    "title": "Course Study Plan",
+    "isStarred": false,
+    "createdAt": 1765180800000,
+    "createdBy": { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
+    "style": { "backgroundColor": "#89609e" },
+    "labels": [
+      { "id": "l300", "title": "React", "color": "#0079bf" },
+      { "id": "l301", "title": "Node", "color": "#61bd4f" },
+      { "id": "l302", "title": "exam", "color": "#eb5a46" }
+    ],
+    "members": [
+      { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
+      { "_id": "M103", "fullname": "Noa Friedman", "imgUrl": "" }
+    ],
+    "groups": [
+      {
+        "id": "G300",
+        "title": "To Learn",
+        "tasks": [
+          {
+            "id": "T300",
+            "title": "Redux middleware",
+            "description": "",
+            "dueDate": "",
+            "labelIds": ["l300"],
+            "memberIds": []
+          },
+          {
+            "id": "T301",
+            "title": "Socket.io basics",
+            "description": "",
+            "dueDate": "2027-01-15",
+            "labelIds": ["l301"],
+            "memberIds": ["M103"]
+          }
+        ]
+      },
+      {
+        "id": "G301",
+        "title": "Practicing",
+        "tasks": [
+          {
+            "id": "T302",
+            "title": "React Router nested routes",
+            "description": "Build a small demo with params and outlets.",
+            "dueDate": "2027-01-03",
+            "labelIds": ["l300"],
+            "memberIds": ["M100", "M103"]
+          }
+        ]
+      },
+      {
+        "id": "G302",
+        "title": "Mastered",
+        "tasks": []
+      }
+    ],
+    "activities": []
+  }
+]

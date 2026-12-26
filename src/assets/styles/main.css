@@ -10,6 +10,10 @@
 @import "RootCmp";
 
 @import "cmps/HomePage";
+@import "cmps/BoardIndex";
+@import "cmps/BoardDetails";
+@import "cmps/GroupList";
+@import "cmps/TaskPreview";
 @import "cmps/UserDetails";
 @import "cmps/LoginSignup";
 
