@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, Outlet } from 'react-router-dom'
+import { DragDropContext } from '@hello-pangea/dnd'
 
 import {
   loadBoard, updateBoard,
   saveGroup, removeGroup,
   saveTask, removeTask,
+  moveGroup, moveTask,
 } from '../store/actions/board.actions'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { BoardHeader } from '../cmps/BoardHeader'
@@ -23,6 +25,12 @@ export function BoardDetails() {
       showErrorMsg('Cannot load board')
     })
   }, [boardId])
+
+  var boardTitle = board ? board.title : ''
+  useEffect(() => {
+    if (boardTitle) document.title = `${boardTitle} | TaskFlow`
+    return () => { document.title = 'TaskFlow' }
+  }, [boardTitle])
 
   async function onToggleStar() {
     try {
@@ -87,6 +95,30 @@ export function BoardDetails() {
     }
   }
 
+  // Drag and drop
+
+  async function onDragEnd(result) {
+    var { source, destination, draggableId, type } = result
+    // Dropped outside a list, or in the same place
+    if (!destination) return
+    if (source.droppableId === destination.droppableId && source.index === destination.index) return
+
+    try {
+      if (type === 'group') {
+        await moveGroup(boardId, { groupId: draggableId, toIndex: destination.index })
+      } else {
+        await moveTask(boardId, {
+          taskId: draggableId,
+          fromGroupId: source.droppableId,
+          toGroupId: destination.droppableId,
+          toIndex: destination.index,
+        })
+      }
+    } catch (err) {
+      showErrorMsg('Cannot move, please try again')
+    }
+  }
+
   if (isNotFound) {
     return (
       <section className="board-details board-msg">
@@ -104,17 +136,22 @@ export function BoardDetails() {
   return (
     <section className="board-details" style={{ backgroundColor: board.style?.backgroundColor }}>
       <BoardHeader board={board} onToggleStar={onToggleStar} />
-      <GroupList
-        groups={board.groups}
-        labels={board.labels}
-        members={board.members}
-        onAddGroup={onAddGroup}
-        onUpdateGroup={onUpdateGroup}
-        onRemoveGroup={onRemoveGroup}
-        onAddTask={onAddTask}
-        onUpdateTask={onUpdateTask}
-        onRemoveTask={onRemoveTask}
-      />
+      <DragDropContext onDragEnd={onDragEnd}>
+        <GroupList
+          groups={board.groups}
+          labels={board.labels}
+          members={board.members}
+          onAddGroup={onAddGroup}
+          onUpdateGroup={onUpdateGroup}
+          onRemoveGroup={onRemoveGroup}
+          onAddTask={onAddTask}
+          onUpdateTask={onUpdateTask}
+          onRemoveTask={onRemoveTask}
+        />
+      </DragDropContext>
+
+      {/* Task details modal (nested route) */}
+      <Outlet context={{ onUpdateTask, onRemoveTask }} />
     </section>
   )
 }

@@ -16,9 +16,19 @@ export const boardService = {
     getEmptyTask,
     saveGroup,
     removeGroup,
+    moveGroup,
     saveTask,
     removeTask,
+    moveTask,
     addTask,
+    // Pure helpers: return a new board and never change the given one.
+    // The store uses them to show a change right away, before it is saved.
+    getBoardWithGroup,
+    getBoardWithoutGroup,
+    getBoardAfterGroupMove,
+    getBoardWithTask,
+    getBoardWithoutTask,
+    getBoardAfterTaskMove,
 }
 
 // Seed the demo boards (or upgrade older saved data) before any query or getById
@@ -70,50 +80,32 @@ function getEmptyTask() {
 
 // Adds the group if it has no id, otherwise updates it
 function saveGroup(boardId, group) {
-    return _enqueue(async () => {
-        var board = await getById(boardId)
-        if (group.id) {
-            board.groups = board.groups.map(currGroup => (currGroup.id === group.id) ? { ...currGroup, ...group } : currGroup)
-        } else {
-            var newGroup = { ...getEmptyGroup(), ...group, id: makeId() }
-            board.groups = [...board.groups, newGroup]
-        }
-        return _save(board)
-    })
+    return _updateSavedBoard(boardId, board => getBoardWithGroup(board, group))
 }
 
 function removeGroup(boardId, groupId) {
-    return _enqueue(async () => {
-        var board = await getById(boardId)
-        board.groups = board.groups.filter(group => group.id !== groupId)
-        return _save(board)
-    })
+    return _updateSavedBoard(boardId, board => getBoardWithoutGroup(board, groupId))
+}
+
+// move: { groupId, toIndex }
+function moveGroup(boardId, move) {
+    return _updateSavedBoard(boardId, board => getBoardAfterGroupMove(board, move))
 }
 
 // Tasks
 
 // Adds the task if it has no id, otherwise updates it
 function saveTask(boardId, groupId, task) {
-    return _enqueue(async () => {
-        var board = await getById(boardId)
-        var group = _getGroup(board, groupId)
-        if (task.id) {
-            group.tasks = group.tasks.map(currTask => (currTask.id === task.id) ? { ...currTask, ...task } : currTask)
-        } else {
-            var newTask = { ...getEmptyTask(), ...task, id: makeId() }
-            group.tasks = [...group.tasks, newTask]
-        }
-        return _save(board)
-    })
+    return _updateSavedBoard(boardId, board => getBoardWithTask(board, groupId, task))
 }
 
 function removeTask(boardId, groupId, taskId) {
-    return _enqueue(async () => {
-        var board = await getById(boardId)
-        var group = _getGroup(board, groupId)
-        group.tasks = group.tasks.filter(task => task.id !== taskId)
-        return _save(board)
-    })
+    return _updateSavedBoard(boardId, board => getBoardWithoutTask(board, groupId, taskId))
+}
+
+// move: { taskId, fromGroupId, toGroupId, toIndex }
+function moveTask(boardId, move) {
+    return _updateSavedBoard(boardId, board => getBoardAfterTaskMove(board, move))
 }
 
 // Kept for backward compatibility
@@ -121,7 +113,82 @@ function addTask(boardId, groupId, title) {
     return saveTask(boardId, groupId, { title })
 }
 
+// Pure helpers
+
+function getBoardWithGroup(board, group) {
+    var groups
+    if (group.id) {
+        groups = board.groups.map(currGroup => (currGroup.id === group.id) ? { ...currGroup, ...group } : currGroup)
+    } else {
+        var newGroup = { ...getEmptyGroup(), ...group, id: makeId() }
+        groups = [...board.groups, newGroup]
+    }
+    return { ...board, groups }
+}
+
+function getBoardWithoutGroup(board, groupId) {
+    return { ...board, groups: board.groups.filter(group => group.id !== groupId) }
+}
+
+function getBoardAfterGroupMove(board, { groupId, toIndex }) {
+    var group = board.groups.find(group => group.id === groupId)
+    if (!group) return board
+    var groups = board.groups.filter(currGroup => currGroup.id !== groupId)
+    groups.splice(toIndex, 0, group)
+    return { ...board, groups }
+}
+
+function getBoardWithTask(board, groupId, task) {
+    _getGroup(board, groupId)
+    var groups = board.groups.map(group => {
+        if (group.id !== groupId) return group
+        var tasks
+        if (task.id) {
+            tasks = group.tasks.map(currTask => (currTask.id === task.id) ? { ...currTask, ...task } : currTask)
+        } else {
+            var newTask = { ...getEmptyTask(), ...task, id: makeId() }
+            tasks = [...group.tasks, newTask]
+        }
+        return { ...group, tasks }
+    })
+    return { ...board, groups }
+}
+
+function getBoardWithoutTask(board, groupId, taskId) {
+    _getGroup(board, groupId)
+    var groups = board.groups.map(group => {
+        if (group.id !== groupId) return group
+        return { ...group, tasks: group.tasks.filter(task => task.id !== taskId) }
+    })
+    return { ...board, groups }
+}
+
+// Works for moving inside one list and between lists.
+// toIndex is the position in the target list after the task was taken out.
+function getBoardAfterTaskMove(board, { taskId, fromGroupId, toGroupId, toIndex }) {
+    var fromGroup = board.groups.find(group => group.id === fromGroupId)
+    var toGroup = board.groups.find(group => group.id === toGroupId)
+    var task = fromGroup && fromGroup.tasks.find(task => task.id === taskId)
+    if (!task || !toGroup) return board
+
+    var groups = board.groups.map(group => {
+        if (group.id !== fromGroupId && group.id !== toGroupId) return group
+        var tasks = group.tasks.filter(currTask => currTask.id !== taskId)
+        if (group.id === toGroupId) tasks.splice(toIndex, 0, task)
+        return { ...group, tasks }
+    })
+    return { ...board, groups }
+}
+
 // Private functions
+
+// Reads the saved board, applies the change and saves it (one write at a time)
+function _updateSavedBoard(boardId, getUpdatedBoard) {
+    return _enqueue(async () => {
+        var board = await getById(boardId)
+        return _save(getUpdatedBoard(board))
+    })
+}
 
 async function _save(board) {
     var savedBoard

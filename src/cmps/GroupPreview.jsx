@@ -4,7 +4,7 @@ import { AddItemForm } from './AddItemForm'
 import { ConfirmBox } from './ConfirmBox'
 import { IconTrash } from './Icons'
 
-export function GroupPreview({ group, labels, members, onUpdateGroup, onRemoveGroup, onAddTask, onUpdateTask, onRemoveTask }) {
+export function GroupPreview({ group, labels, members, dragHandleProps, isDragging, onUpdateGroup, onRemoveGroup, onAddTask, onUpdateTask, onRemoveTask }) {
   var [isEditingTitle, setIsEditingTitle] = useState(false)
   var [titleDraft, setTitleDraft] = useState(group.title)
   var [isConfirmOpen, setIsConfirmOpen] = useState(false)
@@ -39,8 +39,9 @@ export function GroupPreview({ group, labels, members, onUpdateGroup, onRemoveGr
   }
 
   return (
-    <section className="group-preview">
-      <header className="group-header">
+    <section className={'group-preview' + (isDragging ? ' is-dragging' : '')}>
+      {/* The header is the handle for dragging the whole list */}
+      <header className="group-header" {...dragHandleProps}>
         {isEditingTitle ? (
           <input
             className="group-title-input"
@@ -52,7 +53,7 @@ export function GroupPreview({ group, labels, members, onUpdateGroup, onRemoveGr
             aria-label="List title"
           />
         ) : (
-          <h2 className="group-title" onClick={onStartEditTitle} title="Click to rename">
+          <h2 className="group-title" onClick={onStartEditTitle}>
             {group.title}
           </h2>
         )}

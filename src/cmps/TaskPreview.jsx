@@ -1,11 +1,24 @@
 import { useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { MemberAvatar } from './MemberAvatar'
 import { TaskEdit } from './TaskEdit'
 import { IconClock, IconDescription, IconEdit } from './Icons'
 import { formatShortDate } from '../services/util.service'
 
-export function TaskPreview({ task, groupId, labels = [], members = [], onUpdateTask, onRemoveTask }) {
+export function TaskPreview({ task, groupId, labels = [], members = [], isDragging = false, onUpdateTask, onRemoveTask }) {
   var [isEditing, setIsEditing] = useState(false)
+  var { boardId } = useParams()
+  var navigate = useNavigate()
+
+  function onOpenDetails() {
+    navigate(`/board/${boardId}/${groupId}/${task.id}`)
+  }
+
+  function onOpenQuickEdit(ev) {
+    // Don't also open the details modal
+    ev.stopPropagation()
+    setIsEditing(true)
+  }
 
   if (isEditing) {
     return (
@@ -34,13 +47,18 @@ export function TaskPreview({ task, groupId, labels = [], members = [], onUpdate
 
   return (
     <article
-      className="task-preview"
-      onClick={() => setIsEditing(true)}
-      onKeyDown={ev => { if (ev.key === 'Enter') setIsEditing(true) }}
-      tabIndex="0"
-      aria-label={`Edit card: ${task.title}`}
+      className={'task-preview' + (isDragging ? ' is-dragging' : '')}
+      onClick={onOpenDetails}
+      aria-label={`Open card: ${task.title}`}
     >
-      <span className="task-edit-icon" aria-hidden="true"><IconEdit /></span>
+      <button
+        className="task-edit-icon"
+        onClick={onOpenQuickEdit}
+        title="Quick edit"
+        aria-label="Quick edit card"
+      >
+        <IconEdit />
+      </button>
 
       {taskLabels.length > 0 && (
         <ul className="task-labels">

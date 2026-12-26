@@ -55,58 +55,92 @@ export async function updateBoard(board) {
     }
 }
 
-// Groups
+// Groups and tasks
+//
+// Updates, deletes and moves are shown on the screen right away (optimistic update),
+// then saved. Adding waits for the save, because the service creates the new id.
 
 // Adds a new group (no id) or updates an existing one
-export async function saveGroup(boardId, group) {
-    try {
-        var savedBoard = await boardService.saveGroup(boardId, group)
-        store.dispatch(getCmdUpdateBoard(savedBoard))
-        return savedBoard
-    } catch (err) {
-        console.log('Cannot save group', err)
-        throw err
-    }
+export function saveGroup(boardId, group) {
+    var getOptimisticBoard = group.id ? board => boardService.getBoardWithGroup(board, group) : null
+    return _runBoardWrite(boardId, () => boardService.saveGroup(boardId, group), getOptimisticBoard)
 }
 
-export async function removeGroup(boardId, groupId) {
-    try {
-        var savedBoard = await boardService.removeGroup(boardId, groupId)
-        store.dispatch(getCmdUpdateBoard(savedBoard))
-        return savedBoard
-    } catch (err) {
-        console.log('Cannot remove group', err)
-        throw err
-    }
+export function removeGroup(boardId, groupId) {
+    return _runBoardWrite(
+        boardId,
+        () => boardService.removeGroup(boardId, groupId),
+        board => boardService.getBoardWithoutGroup(board, groupId)
+    )
 }
 
-// Tasks
+// move: { groupId, toIndex }
+export function moveGroup(boardId, move) {
+    return _runBoardWrite(
+        boardId,
+        () => boardService.moveGroup(boardId, move),
+        board => boardService.getBoardAfterGroupMove(board, move)
+    )
+}
 
 // Adds a new task (no id) or updates an existing one
-export async function saveTask(boardId, groupId, task) {
-    try {
-        var savedBoard = await boardService.saveTask(boardId, groupId, task)
-        store.dispatch(getCmdUpdateBoard(savedBoard))
-        return savedBoard
-    } catch (err) {
-        console.log('Cannot save task', err)
-        throw err
-    }
+export function saveTask(boardId, groupId, task) {
+    var getOptimisticBoard = task.id ? board => boardService.getBoardWithTask(board, groupId, task) : null
+    return _runBoardWrite(boardId, () => boardService.saveTask(boardId, groupId, task), getOptimisticBoard)
 }
 
-export async function removeTask(boardId, groupId, taskId) {
-    try {
-        var savedBoard = await boardService.removeTask(boardId, groupId, taskId)
-        store.dispatch(getCmdUpdateBoard(savedBoard))
-        return savedBoard
-    } catch (err) {
-        console.log('Cannot remove task', err)
-        throw err
-    }
+export function removeTask(boardId, groupId, taskId) {
+    return _runBoardWrite(
+        boardId,
+        () => boardService.removeTask(boardId, groupId, taskId),
+        board => boardService.getBoardWithoutTask(board, groupId, taskId)
+    )
+}
+
+// move: { taskId, fromGroupId, toGroupId, toIndex }
+export function moveTask(boardId, move) {
+    return _runBoardWrite(
+        boardId,
+        () => boardService.moveTask(boardId, move),
+        board => boardService.getBoardAfterTaskMove(board, move)
+    )
 }
 
 export function addTask(boardId, groupId, title) {
     return saveTask(boardId, groupId, { title })
+}
+
+// Number of board saves still running.
+// Saves run in order, so only the result of the last one is fully up to date.
+var gPendingWrites = 0
+
+// Leaving or reloading the page while a save is still running would lose that change,
+// so the browser asks "Leave site? Changes may not be saved" in that short window.
+window.addEventListener('beforeunload', ev => {
+    if (!gPendingWrites) return
+    ev.preventDefault()
+    ev.returnValue = ''
+})
+
+async function _runBoardWrite(boardId, serviceWrite, getOptimisticBoard) {
+    var currBoard = store.getState().boardModule.board
+    if (getOptimisticBoard && currBoard && currBoard._id === boardId) {
+        store.dispatch(getCmdUpdateBoard(getOptimisticBoard(currBoard)))
+    }
+
+    gPendingWrites++
+    try {
+        var savedBoard = await serviceWrite()
+        gPendingWrites--
+        if (!gPendingWrites) store.dispatch(getCmdUpdateBoard(savedBoard))
+        return savedBoard
+    } catch (err) {
+        gPendingWrites--
+        console.log('Cannot save board change', err)
+        // Show what is really saved again
+        loadBoard(boardId).catch(() => { })
+        throw err
+    }
 }
 
 // Command Creators:

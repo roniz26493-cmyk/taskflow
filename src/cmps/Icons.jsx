@@ -46,3 +46,11 @@ export function IconDescription() {
 export function IconBoard() {
   return <Icon size={18}><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 7v8M16 7v4" /></Icon>
 }
+
+export function IconTag() {
+  return <Icon size={14}><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.5" /></Icon>
+}
+
+export function IconUser() {
+  return <Icon size={14}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></Icon>
+}
