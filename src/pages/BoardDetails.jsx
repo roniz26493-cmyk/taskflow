@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { useParams, Link, Outlet } from 'react-router-dom'
+import { useParams, useNavigate, Link, Outlet } from 'react-router-dom'
 import { DragDropContext } from '@hello-pangea/dnd'
 
 import {
-  loadBoard, updateBoard,
+  loadBoard, updateBoard, removeBoard,
   saveGroup, removeGroup,
   saveTask, removeTask,
   moveGroup, moveTask,
@@ -17,6 +17,7 @@ export function BoardDetails() {
   var { boardId } = useParams()
   var board = useSelector(storeState => storeState.boardModule.board)
   var [isNotFound, setIsNotFound] = useState(false)
+  var navigate = useNavigate()
 
   useEffect(() => {
     setIsNotFound(false)
@@ -38,6 +39,37 @@ export function BoardDetails() {
       await updateBoard({ _id: board._id, isStarred: !board.isStarred })
     } catch (err) {
       showErrorMsg('Cannot update board')
+    }
+  }
+
+  async function onRenameBoard(title) {
+    try {
+      await updateBoard({ _id: board._id, title })
+    } catch (err) {
+      showErrorMsg('Cannot rename board')
+    }
+  }
+
+  async function onChangeBoardColor(backgroundColor) {
+    try {
+      await updateBoard({ _id: board._id, style: { ...board.style, backgroundColor } })
+    } catch (err) {
+      showErrorMsg('Cannot change background')
+    }
+  }
+
+  // Returns true when the board was deleted.
+  // We wait for the delete to finish before leaving, so the board list never shows it again.
+  async function onRemoveBoard() {
+    var title = board.title
+    try {
+      await removeBoard(board._id)
+      navigate('/board')
+      showSuccessMsg(`Board "${title}" deleted`)
+      return true
+    } catch (err) {
+      showErrorMsg('Cannot delete board')
+      return false
     }
   }
 
@@ -135,7 +167,13 @@ export function BoardDetails() {
 
   return (
     <section className="board-details" style={{ backgroundColor: board.style?.backgroundColor }}>
-      <BoardHeader board={board} onToggleStar={onToggleStar} />
+      <BoardHeader
+        board={board}
+        onToggleStar={onToggleStar}
+        onRenameBoard={onRenameBoard}
+        onChangeColor={onChangeBoardColor}
+        onRemoveBoard={onRemoveBoard}
+      />
       <DragDropContext onDragEnd={onDragEnd}>
         <GroupList
           groups={board.groups}

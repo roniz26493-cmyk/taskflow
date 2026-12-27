@@ -33,6 +33,25 @@ export async function removeBoard(boardId) {
     }
 }
 
+// Builds a new board from the create-board form and saves it.
+// Returns the saved board (with its new _id) so the page can navigate to it.
+export function createBoard({ title, backgroundColor }) {
+    var board = {
+        ...boardService.getEmptyBoard(),
+        title,
+        style: { backgroundColor },
+        labels: boardService.getDefaultLabels(),
+    }
+    // The logged-in user (if any) creates the board and is its first member
+    var user = store.getState().userModule.user
+    if (user) {
+        var member = { _id: user._id, fullname: user.fullname, imgUrl: user.imgUrl || '' }
+        board.createdBy = member
+        board.members = [member]
+    }
+    return addBoard(board)
+}
+
 export async function addBoard(board) {
     try {
         const savedBoard = await boardService.save(board)
@@ -44,15 +63,14 @@ export async function addBoard(board) {
     }
 }
 
-export async function updateBoard(board) {
-    try {
-        const savedBoard = await boardService.save(board)
-        store.dispatch(getCmdUpdateBoard(savedBoard))
-        return savedBoard
-    } catch (err) {
-        console.log('Cannot save board', err)
-        throw err
-    }
+// board can hold only the fields that changed, e.g. { _id, title }.
+// The change shows right away; storage merges it into the saved board.
+export function updateBoard(board) {
+    return _runBoardWrite(
+        board._id,
+        () => boardService.save(board),
+        currBoard => ({ ...currBoard, ...board })
+    )
 }
 
 // Groups and tasks

@@ -1,7 +1,10 @@
 .user-msg {
+    /* Bottom-right, so it never covers the header buttons */
     position: fixed;
-    top: 70px;
-    right: 0;
+    bottom: 24px;
+    right: 16px;
+    z-index: 200;
+    border-radius: 6px;
 
     display: flex;
     align-items: center;

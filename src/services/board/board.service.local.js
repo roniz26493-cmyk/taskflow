@@ -6,6 +6,9 @@ const STORAGE_KEY = 'board'
 const DEMO_VERSION_KEY = 'boardDemoVersion'
 const DEMO_VERSION = 1
 
+// Background colors a user can pick for a board (Trello-like palette)
+const BOARD_COLORS = ['#0079bf', '#d29034', '#519839', '#b04632', '#89609e', '#cd5a91', '#4bbf6b', '#00aecc', '#838c91']
+
 export const boardService = {
     query,
     getById,
@@ -14,6 +17,8 @@ export const boardService = {
     getEmptyBoard,
     getEmptyGroup,
     getEmptyTask,
+    getBoardColors,
+    getDefaultLabels,
     saveGroup,
     removeGroup,
     moveGroup,
@@ -66,6 +71,22 @@ function getEmptyBoard() {
         groups: [],
         activities: [],
     }
+}
+
+function getBoardColors() {
+    return [...BOARD_COLORS]
+}
+
+// Labels every new board starts with, so cards can be labeled right away
+function getDefaultLabels() {
+    return [
+        { id: makeId(), title: 'Feature', color: '#61bd4f' },
+        { id: makeId(), title: 'Design', color: '#ff9f1a' },
+        { id: makeId(), title: 'Frontend', color: '#0079bf' },
+        { id: makeId(), title: 'Backend', color: '#c377e0' },
+        { id: makeId(), title: 'Bug', color: '#eb5a46' },
+        { id: makeId(), title: 'Research', color: '#00c2e0' },
+    ]
 }
 
 function getEmptyGroup() {
@@ -216,15 +237,16 @@ function _getGroup(board, groupId) {
 
 function _createBoards() {
     var boards = loadFromStorage(STORAGE_KEY)
+    var savedVersion = loadFromStorage(DEMO_VERSION_KEY) || 0
 
-    // Fresh browser: save all the demo boards
-    if (!boards || !boards.length) {
+    // Fresh browser (never seeded): save all the demo boards.
+    // An empty list with a saved version means the user deleted every board - keep it empty.
+    if (!boards || (!boards.length && !savedVersion)) {
         saveToStorage(STORAGE_KEY, boardsData)
         saveToStorage(DEMO_VERSION_KEY, DEMO_VERSION)
         return
     }
 
-    var savedVersion = loadFromStorage(DEMO_VERSION_KEY) || 0
     if (savedVersion >= DEMO_VERSION) return
 
     // Saved data from an older version of the app.
