@@ -8,6 +8,9 @@ import cors from 'cors'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 dotenv.config({ path: path.join(__dirname, '.env') }) // does not override env vars that already exist
 
+// `npm run dev` means development (done here so it works on every OS)
+if (!process.env.NODE_ENV && process.env.npm_lifecycle_event === 'dev') process.env.NODE_ENV = 'development'
+
 import { authRoutes } from './api/auth/auth.routes.js'
 import { userRoutes } from './api/user/user.routes.js'
 import { boardRoutes } from './api/board/board.routes.js'

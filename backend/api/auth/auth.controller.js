@@ -1,10 +1,10 @@
-import { authService } from './auth.service.js'
+import { authService, isDevOrTest } from './auth.service.js'
 
 function _cookieOptions() {
     return {
         httpOnly: true, // JavaScript in the browser can't read it
         sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production',
+        secure: !isDevOrTest(), // secure everywhere except development and tests
     }
 }
 
