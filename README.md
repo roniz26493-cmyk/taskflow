@@ -22,6 +22,10 @@ npm run dev              # needs MONGO_URL in backend/.env (MongoDB Atlas)
 cd .. && npm run dev:remote   # frontend at http://localhost:5173, /api is forwarded to port 3030
 ```
 
+## Deployment
+
+Render + MongoDB Atlas: see [backend/README.md](backend/README.md#deployment-render--mongodb-atlas) and `render.yaml`.
+
 ## Documentation
 
 - [Requirements](docs/REQUIREMENTS.md)

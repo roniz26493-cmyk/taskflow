@@ -2,7 +2,7 @@
 
 - **Hard deadline:** Sunday 2027-01-03
 - **Target:** fully integrated working app by Friday 2027-01-01; Sat–Sun for stabilization, deployment, architecture study and presentation
-- **Current milestone:** M6 (regression, V1 functionality)
+- **Current milestone:** review of the current app (developer), then regression and M7
 
 ## Milestones
 Lane L = lead session (frontend, integration). Lane B = backend agent (worktree).
@@ -15,7 +15,7 @@ Lane L = lead session (frontend, integration). Lane B = backend agent (worktree)
 - **B1** (B, Mon) Express server, MongoDB, auth with bcrypt and httpOnly cookie, users, boards with authorization, seed data (V5, G5) — done, merged
 - **M5** (L, Mon) Integration: `board.service.remote.js`, auth UI, `/api` proxy, end-to-end tests — done (Atlas URI pending)
 - **M6** (L, Mon) More functionality (V1): board filter, board sharing — done; full regression pass still to do
-- **M7** (Sat–Sun) Deployment, stabilization, presentation prep
+- **M7** (Sat–Sun) Deployment, stabilization, presentation prep — prepared: `render.yaml`, steps in `backend/README.md`, production mode checked locally; not deployed
 
 ## Done log
 Milestone · date · commit · checks.
@@ -48,6 +48,8 @@ Milestone · date · commit · checks.
 - Image covers and attachments use external URLs (picsum.photos in demo data); no file upload.
 
 ## Blockers and open questions
-- Waiting for the MongoDB Atlas URI in `backend/.env` (developer). Backend tests use in-memory MongoDB until then.
+- Developer configures MongoDB Atlas (`backend/.env` locally, `MONGO_URL` on Render). Backend tests use in-memory MongoDB.
+- Next (developer-led): inspect the app, compare with real Trello screenshots, final regression tests. No feature changes until then.
+- Keep the backend worktree and the `ai-backend` / `worktree-agent-*` branches until the app is verified and backed up.
 - Trello reference screenshots for pixel-perfect design are not available yet.
 - Meaning of "connecting the controllers" (V3) – unconfirmed.

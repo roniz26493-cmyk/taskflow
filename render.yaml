@@ -1,0 +1,22 @@
+# Render Blueprint for TaskFlow: one web service.
+# The backend (backend/) serves the API on /api and the built React app (dist/).
+# Secrets are set in the Render dashboard, never in this file.
+services:
+  - type: web
+    name: taskflow
+    runtime: node
+    plan: free
+    # --include=dev: Vite is a dev dependency and is needed for the build
+    buildCommand: npm ci --include=dev && npm run build && cd backend && npm ci --omit=dev
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: DB_NAME
+        value: taskflow_db
+      - key: MONGO_URL
+        sync: false # MongoDB Atlas connection string, entered in the dashboard
+      - key: SECRET
+        generateValue: true # random secret for the login cookie

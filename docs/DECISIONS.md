@@ -31,3 +31,4 @@ Append-only. Format: ID · date · decision — reason.
 - **D-027** · 2026-12-28 · Sockets disabled until real-time updates are approved (O); `backend/scripts/dev-memory.js` for database-free development.
 - **D-028** · 2026-12-28 · V1 "more functionality" first covered by core Trello features: board filter and board sharing (members) — useful with real users, no new architecture. Original features (G4) still need approval.
 - **D-029** · 2026-12-28 · Card dragging is disabled while a filter is active — drop positions of a filtered list do not match the saved list.
+- **D-030** · 2026-12-28 · Deploy on Render (one web service, `render.yaml`) with MongoDB Atlas; the developer configures the credentials — backend serves the built app, one origin.
