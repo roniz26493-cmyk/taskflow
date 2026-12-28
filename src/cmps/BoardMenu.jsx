@@ -24,15 +24,15 @@ export function BoardMenu({ board, onChangeColor, onRemoveBoard, onClose }) {
   var taskCount = board.groups.reduce((sum, group) => sum + group.tasks.length, 0)
 
   return (
-    <div className="board-menu" ref={menuRef} role="dialog" aria-label="Board menu">
-      <header>
+    <div className="board-menu popover" ref={menuRef} role="dialog" aria-label="Board menu">
+      <header className="popover-header">
         <h3>Menu</h3>
         <button className="btn btn-icon" onClick={onClose} title="Close" aria-label="Close">
           <IconClose />
         </button>
       </header>
 
-      <p className="board-menu-label">Background</p>
+      <p className="popover-label">Background</p>
       <ColorPicker
         colors={boardService.getBoardColors()}
         selectedColor={board.style?.backgroundColor}
@@ -41,7 +41,7 @@ export function BoardMenu({ board, onChangeColor, onRemoveBoard, onClose }) {
 
       <hr />
 
-      <button className="btn btn-subtle btn-block btn-board-delete" onClick={() => setIsConfirmOpen(true)} disabled={isDeleting}>
+      <button className="btn btn-subtle btn-action btn-board-delete" onClick={() => setIsConfirmOpen(true)} disabled={isDeleting}>
         <IconTrash /> {isDeleting ? 'Deleting...' : 'Delete board'}
       </button>
 

@@ -5,7 +5,9 @@
 	margin: auto;
 
 	padding: 1em;
-	background-color: var(--clr4);
+	background-color: var(--surface);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-overlay);
 }
 
 .signup-form {
@@ -36,15 +38,15 @@
 
 	> a {
 		font-size: 0.8em;
-		color: var(--clr4);
+		color: var(--text-subtle);
 
 		&:hover {
-			color: var(--clr1);
+			color: var(--text);
 		}
 
 		&.active {
 			text-decoration: underline;
-			color: var(--clr2);
+			color: var(--primary);
 		}
 	}
 }

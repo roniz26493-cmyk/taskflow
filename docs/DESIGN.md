@@ -15,22 +15,28 @@ Every UI change should pass:
 - Real, varied content (demo data), not placeholder text.
 - Every interactive element has hover, focus and disabled states.
 
-## Tokens (current, `src/assets/styles/setup/var.css`)
-- Board: `--board-default-bg`, `--group-bg`, `--group-text`, `--card-bg`, `--card-shadow`
-- Text and actions: `--text-subtle`, `--primary`, `--primary-hover`, `--danger`, `--danger-hover`, `--subtle-hover`, `--focus`, `--overdue`
-- App header: `--app-header-bg`, `--app-header-height` (48px)
-- Starter colors `--clr1`…`--clr5` and `--gray1`…`--gray4` are still defined; review in M2.
+## Tokens (`src/assets/styles/setup/var.css`)
+- Text: `--text`, `--text-subtle`, `--text-subtlest`, `--text-inverse`, `--text-link`
+- Surfaces: `--surface`, `--surface-hover`, `--surface-list`, `--surface-neutral(-hover/-pressed)`, `--border`
+- On a board background: `--board-overlay`, `--board-overlay-strong`, `--board-overlay-hover`
+- Actions: `--primary(-hover/-pressed)`, `--danger(-hover)`, `--focus`
+- Shadows: `--shadow-card`, `--shadow-overlay`, `--shadow-drag`; radii `--radius-sm/md/lg/xl` (3/4/8/12px); spacing `--sp-050`…`--sp-400`
+- Card badges: `--due-soon-*`, `--due-overdue-*`, `--due-complete-*`
+- Old names (`--group-bg`, `--group-text`, …) are aliases kept for older styles.
+- Label colors: Trello's current palette (`getLabelColors()` in `util.service.js`); old saved colors are mapped by `getLabelColor()`.
 
 ## Typography
-- Current: system font stack (`basics/base.css`). No font is imported (gap W3).
-- Target: to be defined in M2 from Trello references.
+- Inter 400/500/600/700 (Google Fonts, `index.html`); fallback: system stack. Base 14px/20px.
 
 ## Breakpoints
-- Current: ad hoc only (`layout.css` 624/784/1048px, `BoardIndex.css` 700px, `TaskDetails.css` 640px).
-- Target: to be defined in M2.
+- Mobile ≤ 750px, small ≤ 480px (our choice, not an instructor requirement).
+- Mobile: lists `min(86vw, 300px)`, card details full screen, popovers as bottom sheets, 16px inputs, pencil and list actions always visible (`hover: none`).
 
-## Screen specs
-To be added per screen (Board index, Board details, Card details, Header, Auth) with acceptance criteria.
+## Screen specs (implemented in M2/M3)
+- App header 48px: white; on a board page a darker tint of the board color.
+- Board index: sections with icons, 96px tiles, hover overlay, star toggle on tiles.
+- Board page: 56px translucent header, 272px lists (radius 12px), cards radius 8px with cover, labels, badges (due, description, attachments, checklist, members).
+- Card details: 768px modal, cover, meta (members, labels, due + complete), description, attachments, checklists with progress bar, sidebar panels (Members, Labels, Checklist, Dates, Attachment, Cover, Delete).
 
 ## Reference screenshots
-None collected yet. Store references outside the repository and list them here (file name, screen, what it shows).
+None collected yet. Needed to confirm G1: board page (1440px), board index, card details with cover/checklist/attachment, label popover, mobile board and card (375px), header. Store them outside the repository and list them here.

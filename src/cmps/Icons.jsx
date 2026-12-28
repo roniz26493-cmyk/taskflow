@@ -1,13 +1,13 @@
 // Small inline SVG icons. They use the current text color.
 
-function Icon({ children, size = 16 }) {
+function Icon({ children, size = 16, fill = 'none' }) {
   return (
     <svg
       className="icon"
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={fill}
       stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
@@ -36,15 +36,15 @@ export function IconTrash() {
 }
 
 export function IconClock() {
-  return <Icon size={12}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>
+  return <Icon size={14}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>
 }
 
 export function IconDescription() {
   return <Icon size={14}><path d="M4 6h16M4 12h16M4 18h10" /></Icon>
 }
 
-export function IconBoard() {
-  return <Icon size={18}><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 7v8M16 7v4" /></Icon>
+export function IconBoard({ size = 18 }) {
+  return <Icon size={size}><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 7v8M16 7v4" /></Icon>
 }
 
 export function IconTag() {
@@ -53,4 +53,36 @@ export function IconTag() {
 
 export function IconUser() {
   return <Icon size={14}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></Icon>
+}
+
+export function IconStar({ isFilled = false, size = 16 }) {
+  return (
+    <Icon size={size} fill={isFilled ? 'currentColor' : 'none'}>
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z" />
+    </Icon>
+  )
+}
+
+export function IconMore() {
+  return <Icon><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></Icon>
+}
+
+export function IconCheck({ size = 16 }) {
+  return <Icon size={size}><path d="m5 12 5 5 9-10" /></Icon>
+}
+
+export function IconChecklist({ size = 14 }) {
+  return <Icon size={size}><rect x="3" y="3" width="18" height="18" rx="3" /><path d="m8 12 3 3 5-6" /></Icon>
+}
+
+export function IconPaperclip({ size = 14 }) {
+  return <Icon size={size}><path d="m21 11-8.6 8.6a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L10 17.4a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9" /></Icon>
+}
+
+export function IconCover({ size = 14 }) {
+  return <Icon size={size}><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M3 10h18" /></Icon>
+}
+
+export function IconLink({ size = 14 }) {
+  return <Icon size={size}><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></Icon>
 }

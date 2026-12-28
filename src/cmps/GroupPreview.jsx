@@ -57,7 +57,6 @@ export function GroupPreview({ group, labels, members, dragHandleProps, isDraggi
             {group.title}
           </h2>
         )}
-        <span className="group-count" title="Cards">{group.tasks.length}</span>
         <button
           className="btn btn-icon btn-group-delete"
           onClick={() => setIsConfirmOpen(true)}

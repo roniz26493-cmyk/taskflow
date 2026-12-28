@@ -14,7 +14,8 @@ Component → Action → Service → Storage; the action dispatches the result �
 - The board service (`src/services/board/board.service.local.js`) owns the data rules as pure helpers (`getBoardWithTask`, `getBoardAfterTaskMove`, …). Helpers return new objects and never mutate their input; actions reuse them for optimistic updates.
 - `_runBoardWrite` (`board.actions.js`): updates, deletes and moves are optimistic; adds and board deletion wait for the save. The store syncs with the saved board only when no writes are pending.
 - Service writes run through a queue (`_enqueue`) so fast changes never overwrite each other.
-- Local vs remote: `VITE_REMOTE=true` selects remote user and socket services. A `board.service.remote.js` does not exist yet.
+- Local vs remote: `VITE_REMOTE=true` selects remote user and socket services. A `board.service.remote.js` does not exist yet (M5).
+- Card helpers in `src/services/util.service.js`: `getDueStatus`, `getChecklistCounts`, `getLabelColor` (maps old Trello label colors to the current palette), `isValidUrl` (http/https only, used for every user URL).
 
 ## Routes (`src/RootCmp.jsx`)
 - `/` HomePage · `/board` BoardIndex · `/board/:boardId` BoardDetails
@@ -47,6 +48,13 @@ task  { id, title, description, dueDate ("YYYY-MM-DD" or ""), labelIds[], member
 - `<DragDropContext onDragEnd>` in `BoardDetails`; `<Droppable type="group">` in `GroupList`; `<Droppable type="task">` per list in `TaskList` (droppable id = group id).
 - `.group-list` is the only scroll container. Card lists must not scroll on their own (the library supports one scroll parent).
 - Use margins, not `gap`, between draggables.
+
+## Backend (`backend/`)
+- Express + MongoDB native driver, ES modules. Setup, env vars, scripts and auth details: `backend/README.md`.
+- Request flow: route → controller → service → db (`api/auth`, `api/user`, `api/board`). Services throw `{ status }` errors; one error middleware answers `{ err }`.
+- Auth: bcrypt (10 rounds); httpOnly `loginToken` cookie with Cryptr-encrypted `{ _id, fullname, isAdmin, exp }` (7 days); `requireAuth` re-reads the user on every request. `SECRET` required outside development/test.
+- Authorization: board read/update for members, delete for creator or admin. The creator always stays a member; other members must be existing users.
+- Tests: `cd backend && npm test` (node:test + in-memory MongoDB).
 
 ## Conventions
 - `var` instead of `let` (course convention). Some starter files still use `const`.

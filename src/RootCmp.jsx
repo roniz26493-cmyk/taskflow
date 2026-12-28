@@ -14,13 +14,14 @@ import { LoginSignup, Login, Signup } from "./pages/LoginSignup.jsx";
 export function RootCmp() {
   // The board page uses the full screen width (no side gutters)
   var isBoardPage = useMatch("/board/:boardId/*");
+  var isHomePage = useMatch("/");
 
   return (
     <div className="main-container">
       <AppHeader />
       <UserMsg />
 
-      <main className={isBoardPage ? "full" : ""}>
+      <main className={isBoardPage || isHomePage ? "full" : ""}>
         <Routes>
           <Route path="" element={<HomePage />} />
 

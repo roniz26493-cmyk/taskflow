@@ -1,27 +1,41 @@
 import { useState } from 'react'
 import { ConfirmBox } from './ConfirmBox'
-import { IconTrash } from './Icons'
+import { MemberAvatar } from './MemberAvatar'
+import { IconTrash, IconCheck } from './Icons'
+import { getLabelColor, getLabelColors } from '../services/util.service'
 
-// Inline "quick edit" for a card: title, labels and due date
-export function TaskEdit({ task, labels, onSave, onRemove, onClose }) {
+// Inline "quick edit" for a card: title, labels, members, due date and cover color.
+// It changes the same fields as the card details modal.
+export function TaskEdit({ task, labels, members = [], onSave, onRemove, onClose }) {
   var [title, setTitle] = useState(task.title)
   var [dueDate, setDueDate] = useState(task.dueDate || '')
+  var [dueComplete, setDueComplete] = useState(!!task.dueComplete)
   var [labelIds, setLabelIds] = useState(task.labelIds || [])
+  var [memberIds, setMemberIds] = useState(task.memberIds || [])
+  var [coverColor, setCoverColor] = useState((task.cover && task.cover.color) || '')
   var [isConfirmOpen, setIsConfirmOpen] = useState(false)
 
   function onSubmit(ev) {
     ev.preventDefault()
     var cleanTitle = title.trim()
     if (!cleanTitle) return
-    onSave({ id: task.id, title: cleanTitle, dueDate, labelIds })
+    // A cover color replaces an image cover, like Trello
+    var oldImgUrl = (task.cover && task.cover.imgUrl) || ''
+    var cover = coverColor ? { color: coverColor, imgUrl: '' } : { color: '', imgUrl: oldImgUrl }
+    onSave({
+      id: task.id,
+      title: cleanTitle,
+      dueDate,
+      dueComplete: dueDate ? dueComplete : false,
+      labelIds,
+      memberIds,
+      cover,
+    })
   }
 
-  function onToggleLabel(labelId) {
-    if (labelIds.includes(labelId)) {
-      setLabelIds(labelIds.filter(id => id !== labelId))
-    } else {
-      setLabelIds([...labelIds, labelId])
-    }
+  // Adds the id if it is missing, removes it if it is there
+  function getToggled(ids, id) {
+    return ids.includes(id) ? ids.filter(currId => currId !== id) : [...ids, id]
   }
 
   function onKeyDown(ev) {
@@ -41,15 +55,15 @@ export function TaskEdit({ task, labels, onSave, onRemove, onClose }) {
       />
 
       {labels.length > 0 && (
-        <fieldset className="task-edit-labels">
+        <fieldset className="task-edit-section">
           <legend>Labels</legend>
           {labels.map(label => (
             <button
               key={label.id}
               type="button"
               className={'label-option' + (labelIds.includes(label.id) ? ' selected' : '')}
-              style={{ backgroundColor: label.color }}
-              onClick={() => onToggleLabel(label.id)}
+              style={{ backgroundColor: getLabelColor(label.color) }}
+              onClick={() => setLabelIds(getToggled(labelIds, label.id))}
               aria-pressed={labelIds.includes(label.id)}
             >
               {label.title}
@@ -58,10 +72,53 @@ export function TaskEdit({ task, labels, onSave, onRemove, onClose }) {
         </fieldset>
       )}
 
-      <label className="task-edit-date">
-        Due date
-        <input type="date" value={dueDate} onChange={ev => setDueDate(ev.target.value)} />
-      </label>
+      {members.length > 0 && (
+        <fieldset className="task-edit-section">
+          <legend>Members</legend>
+          {members.map(member => (
+            <button
+              key={member._id}
+              type="button"
+              className={'member-option' + (memberIds.includes(member._id) ? ' selected' : '')}
+              onClick={() => setMemberIds(getToggled(memberIds, member._id))}
+              aria-pressed={memberIds.includes(member._id)}
+              aria-label={member.fullname}
+            >
+              <MemberAvatar member={member} />
+            </button>
+          ))}
+        </fieldset>
+      )}
+
+      <div className="task-edit-date">
+        <label>
+          Due date
+          <input type="date" value={dueDate} onChange={ev => setDueDate(ev.target.value)} />
+        </label>
+        {dueDate && (
+          <label className="task-edit-complete">
+            <input type="checkbox" checked={dueComplete} onChange={ev => setDueComplete(ev.target.checked)} />
+            Complete
+          </label>
+        )}
+      </div>
+
+      <fieldset className="task-edit-section">
+        <legend>Cover</legend>
+        {getLabelColors().map(color => (
+          <button
+            key={color}
+            type="button"
+            className={'cover-option' + (color === coverColor ? ' selected' : '')}
+            style={{ backgroundColor: color }}
+            onClick={() => setCoverColor(color === coverColor ? '' : color)}
+            aria-pressed={color === coverColor}
+            aria-label={`Cover ${color}`}
+          >
+            {color === coverColor && <IconCheck size={12} />}
+          </button>
+        ))}
+      </fieldset>
 
       <div className="form-actions">
         <button className="btn btn-primary" type="submit">Save</button>

@@ -66,11 +66,21 @@ export async function addBoard(board) {
 // board can hold only the fields that changed, e.g. { _id, title }.
 // The change shows right away; storage merges it into the saved board.
 export function updateBoard(board) {
+    // On the board list (no open board), show the change in the list right away too
+    var state = store.getState().boardModule
+    var listBoard = state.boards.find(currBoard => currBoard._id === board._id)
+    if (listBoard && (!state.board || state.board._id !== board._id)) {
+        store.dispatch(getCmdUpdateBoard({ ...listBoard, ...board }))
+    }
     return _runBoardWrite(
         board._id,
         () => boardService.save(board),
         currBoard => ({ ...currBoard, ...board })
-    )
+    ).catch(err => {
+        // The list showed the change before it was saved: reload the real list
+        if (listBoard) loadBoards().catch(() => { })
+        throw err
+    })
 }
 
 // Groups and tasks

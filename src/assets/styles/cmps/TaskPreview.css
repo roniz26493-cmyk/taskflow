@@ -4,13 +4,12 @@
     /* Keeps an empty list tall enough to drop a card into */
     min-height: 8px;
     margin: 0;
-    padding: 2px 2px 0;
-    border-radius: 8px;
+    padding: 2px var(--sp-100) 0;
     transition: background-color .15s;
 
     > li {
-        margin-bottom: .5rem;
-        border-radius: 8px;
+        margin-bottom: var(--sp-100);
+        border-radius: var(--radius-lg);
 
         &:focus-visible {
             outline: 2px solid var(--focus);
@@ -18,87 +17,126 @@
     }
 
     &.is-drag-over {
-        background-color: var(--subtle-hover);
+        background-color: var(--surface-neutral);
     }
 }
 
 .task-list-empty {
     margin: 0;
-    padding: .25rem .5rem;
-    font-size: .8rem;
-    color: var(--text-subtle);
+    padding: var(--sp-050) var(--sp-100);
+    color: var(--text-subtlest);
+    font-size: var(--fs-xs);
 }
 
 .task-preview {
     position: relative;
-    padding: .5rem .75rem;
-    border-radius: 8px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
     background-color: var(--card-bg);
-    box-shadow: var(--card-shadow);
-    font-size: .875rem;
+    box-shadow: var(--shadow-card);
     cursor: pointer;
 
     &:hover {
-        outline: 2px solid var(--focus);
+        background-color: var(--surface-hover);
+        box-shadow: var(--shadow-card), inset 0 0 0 2px var(--focus);
     }
 
     /* Trello tilts the card while it is dragged */
     &.is-dragging {
         transform: rotate(3deg);
-        box-shadow: 0 10px 20px #091e4240;
-        outline: none;
+        box-shadow: var(--shadow-drag);
+    }
+
+    .task-body {
+        padding: 6px var(--sp-150) var(--sp-050);
+    }
+
+    .task-cover-img {
+        width: 100%;
+        max-height: 160px;
+        object-fit: cover;
+        background-color: var(--surface-neutral);
+    }
+
+    .task-cover-color {
+        height: 32px;
     }
 
     .task-title {
-        margin: 0;
-        padding-inline-end: 1.2rem;
+        margin: 0 0 var(--sp-050);
+        padding-inline-end: var(--sp-200);
+        font-size: var(--fs-sm);
+        line-height: 20px;
         word-break: break-word;
     }
 
     .task-edit-icon {
         position: absolute;
-        top: .4rem;
-        right: .4rem;
+        top: 2px;
+        right: 2px;
+        z-index: 1;
         display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
         margin: 0;
-        padding: .3rem;
+        padding: 0;
         border: none;
         border-radius: 50%;
-        background-color: var(--card-bg);
+        background-color: var(--surface-hover);
         color: var(--text-subtle);
         cursor: pointer;
         opacity: 0;
 
         &:hover {
-            background-color: var(--group-bg);
+            background-color: var(--surface-list);
+            color: var(--text);
         }
 
         &:focus-visible {
             opacity: 1;
-            outline: 2px solid var(--focus);
         }
+    }
+
+    &.has-cover .task-edit-icon {
+        top: 4px;
+        right: 4px;
+        background-color: var(--surface);
     }
 
     &:hover .task-edit-icon {
         opacity: 1;
+    }
+
+    /* No hover on touch screens: always show the pencil */
+    @media (hover: none) {
+        .task-edit-icon {
+            opacity: 1;
+            background-color: transparent;
+        }
     }
 }
 
 .task-labels {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    margin: 0 0 .4rem;
+    gap: var(--sp-050);
+    margin: 2px 0 var(--sp-050);
 
     .task-label {
+        max-width: 100%;
         min-width: 40px;
-        padding: 0 .5rem;
-        border-radius: 4px;
-        color: #fff;
-        font-size: .7rem;
-        font-weight: 600;
+        height: 16px;
+        padding: 0 var(--sp-100);
+        overflow: hidden;
+        border-radius: var(--radius-md);
+        color: var(--text);
+        font-size: var(--fs-xs);
+        font-weight: 500;
         line-height: 16px;
-        text-shadow: 0 0 2px #0006;
+        white-space: nowrap;
+        text-overflow: ellipsis;
     }
 }
 
@@ -106,28 +144,52 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .5rem;
-    margin-top: .4rem;
-    font-size: .75rem;
+    column-gap: var(--sp-050);
+    min-height: 28px;
+    padding-bottom: 2px;
     color: var(--text-subtle);
+    font-size: var(--fs-xs);
 
     .badge {
         display: inline-flex;
         align-items: center;
-        gap: .25rem;
+        gap: var(--sp-050);
+        min-height: 24px;
+        padding: 2px var(--sp-050);
+        border-radius: var(--radius-sm);
+        line-height: 16px;
+    }
+
+    .badge-due.soon {
+        background-color: var(--due-soon-bg);
+        color: var(--due-soon-text);
     }
 
     .badge-due.overdue {
-        padding: 1px 4px;
-        border-radius: 3px;
-        background-color: var(--overdue);
-        color: #fff;
+        background-color: var(--due-overdue-bg);
+        color: var(--due-overdue-text);
+    }
+
+    .badge-due.complete,
+    .badge-checklist.complete {
+        background-color: var(--due-complete-bg);
+        color: var(--due-complete-text);
     }
 
     .task-members {
         display: flex;
-        gap: 2px;
         margin: 0 0 0 auto;
+
+        > li + li {
+            margin-inline-start: -4px;
+        }
+
+        .member-avatar {
+            width: 24px;
+            height: 24px;
+            box-shadow: 0 0 0 2px var(--card-bg);
+            font-size: 10px;
+        }
     }
 }
 
@@ -135,13 +197,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background-color: var(--avatar-bg);
-    color: var(--group-text);
-    font-size: .65rem;
-    font-weight: 700;
+    color: var(--text);
+    font-size: var(--fs-xs);
+    font-weight: 600;
     object-fit: cover;
 }
 
@@ -150,52 +212,51 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: .5rem;
-    padding: .5rem;
-    border-radius: 8px;
+    gap: var(--sp-100);
+    padding: var(--sp-100);
+    border-radius: var(--radius-lg);
     background-color: var(--card-bg);
     box-shadow: 0 0 0 2px var(--focus);
-    font-size: .8rem;
+    font-size: var(--fs-xs);
+    cursor: default;
 
     .task-edit-title {
         width: 100%;
-        padding: .25rem .4rem;
+        padding: var(--sp-050) var(--sp-100);
         border: none;
-        border-radius: 4px;
-        font: inherit;
-        font-size: .875rem;
+        border-radius: var(--radius-md);
+        font-size: var(--fs-sm);
         resize: vertical;
 
         &:focus {
-            outline: 1px solid var(--gray1);
+            outline: 1px solid var(--border);
         }
     }
 
-    .task-edit-labels {
+    .task-edit-section {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px;
+        gap: var(--sp-050);
         margin: 0;
         padding: 0;
         border: none;
 
         & legend {
-            margin-bottom: .25rem;
+            margin-bottom: var(--sp-050);
             color: var(--text-subtle);
             font-weight: 600;
         }
     }
 
     .label-option {
+        height: 24px;
         margin: 0;
-        padding: .15rem .5rem;
+        padding: 0 var(--sp-100);
         border: none;
-        border-radius: 4px;
-        color: #fff;
-        font: inherit;
-        font-size: .7rem;
-        font-weight: 600;
-        text-shadow: 0 0 2px #0006;
+        border-radius: var(--radius-md);
+        color: var(--text);
+        font-size: var(--fs-xs);
+        font-weight: 500;
         opacity: .45;
         cursor: pointer;
 
@@ -205,24 +266,69 @@
 
         &.selected {
             opacity: 1;
-            outline: 2px solid var(--group-text);
+            outline: 2px solid var(--text);
+            outline-offset: 1px;
+        }
+    }
+
+    .member-option {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: none;
+        opacity: .5;
+
+        &.selected {
+            opacity: 1;
+            outline: 2px solid var(--primary);
+            outline-offset: 1px;
+        }
+
+        .member-avatar {
+            width: 28px;
+            height: 28px;
+        }
+    }
+
+    .cover-option {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 20px;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: var(--radius-md);
+        color: var(--text);
+
+        &.selected {
+            outline: 2px solid var(--focus);
             outline-offset: 1px;
         }
     }
 
     .task-edit-date {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: .5rem;
+        gap: var(--sp-100);
         color: var(--text-subtle);
         font-weight: 600;
 
-        & input {
-            padding: .2rem .3rem;
-            border: 1px solid var(--gray1);
-            border-radius: 4px;
-            font: inherit;
+        & label {
+            display: flex;
+            align-items: center;
+            gap: var(--sp-100);
+        }
+
+        & input[type="date"] {
+            padding: 2px var(--sp-050);
+            border: 1px solid var(--gray2);
+            border-radius: var(--radius-md);
         }
     }
 
@@ -239,6 +345,6 @@
 .task-edit .confirm-box {
     position: static;
     width: auto;
-    padding: .5rem;
-    box-shadow: 0 0 0 1px var(--gray1);
+    padding: 0 var(--sp-100) var(--sp-100);
+    box-shadow: 0 0 0 1px var(--border);
 }

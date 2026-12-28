@@ -13,15 +13,15 @@ export function ConfirmBox({ title, msg, confirmLabel = 'Delete', onConfirm, onC
   }, [onCancel])
 
   return (
-    <div className="confirm-box" role="dialog" aria-label={title} onClick={ev => ev.stopPropagation()}>
-      <header>
+    <div className="confirm-box popover" role="dialog" aria-label={title} onClick={ev => ev.stopPropagation()}>
+      <header className="popover-header">
         <h3>{title}</h3>
         <button className="btn btn-icon" onClick={onCancel} title="Close" aria-label="Close">
           <IconClose />
         </button>
       </header>
       <p>{msg}</p>
-      <button className="btn btn-danger" onClick={onConfirm}>{confirmLabel}</button>
+      <button className="btn btn-danger btn-block" onClick={onConfirm}>{confirmLabel}</button>
     </div>
   )
 }

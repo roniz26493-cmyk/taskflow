@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { MemberAvatar } from './MemberAvatar'
 import { BoardMenu } from './BoardMenu'
+import { IconStar, IconMore } from './Icons'
 
 export function BoardHeader({ board, onToggleStar, onRenameBoard, onChangeColor, onRemoveBoard }) {
   var members = board.members || []
@@ -51,12 +52,12 @@ export function BoardHeader({ board, onToggleStar, onRenameBoard, onChangeColor,
         </h1>
       )}
       <button
-        className={'btn-star' + (board.isStarred ? ' starred' : '')}
+        className={'btn btn-icon btn-board-header btn-star' + (board.isStarred ? ' starred' : '')}
         onClick={onToggleStar}
         title={board.isStarred ? 'Unstar board' : 'Star board'}
         aria-label={board.isStarred ? 'Unstar board' : 'Star board'}
       >
-        {board.isStarred ? '★' : '☆'}
+        <IconStar isFilled={board.isStarred} />
       </button>
 
       <ul className="board-members">
@@ -69,13 +70,15 @@ export function BoardHeader({ board, onToggleStar, onRenameBoard, onChangeColor,
 
       <div className="board-menu-wrapper">
         <button
-          className="btn-board-menu"
-          onClick={() => setIsMenuOpen(true)}
+          className="btn btn-icon btn-board-header btn-board-menu"
+          // A click on the button while the menu is open closes it (and does not reopen it)
+          onMouseDown={ev => { if (isMenuOpen) ev.stopPropagation() }}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
           title="Board menu"
           aria-label="Board menu"
           aria-expanded={isMenuOpen}
         >
-          •••
+          <IconMore />
         </button>
         {isMenuOpen && (
           <BoardMenu

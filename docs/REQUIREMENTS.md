@@ -19,40 +19,40 @@ The source documents are kept outside the repository.
 ## W – Written instructor requirements
 - **W1** Learn the data model; build JSON demo data — txt l.1; PDF p.2 — ✅ `src/data/board.json`
 - **W2** App skeleton: clean project, store, services (asyncLocal, boardService), Redux actions and reducers — txt l.2; PDF p.2 — ✅
-- **W3** CSS skeleton: full folder structure; import fonts, variables, colors, images — txt l.3; PDF p.2 — ⚠️ fonts not imported (`setup/typography.css` has only commented placeholders)
+- **W3** CSS skeleton: full folder structure; import fonts, variables, colors, images — txt l.3; PDF p.2 — ✅ Inter (Google Fonts link in `index.html`), tokens in `setup/var.css`
 - **W4** CRUD on tasks and groups — txt l.4 — ✅
 - **W5** Routable Board Details, Board header, Group list, Task list, Task preview — txt l.9–13 — ✅
 - **W6** Full CRUDL on groups and tasks — txt l.14 — ✅
 - **W7** Drag and drop — txt l.15 — ✅
 - **W8** Main routes defined, pages rendered, component files — PDF p.2 — ✅
-- **W9** Remove unneeded starter content — PDF p.2 — ⚠️ removed: starter README, unused images, counter state. Remaining: starter `score` user field, `.sample-grid-layout` in `layout.css`, starter colors in `var.css` (M2). `ImgUploader` is used by signup (Cloudinary test account) and is reviewed in M5
+- **W9** Remove unneeded starter content — PDF p.2 — ⚠️ removed: starter README, images, counter state, global button style, sample grid layouts, starter palette. Remaining: starter `score` user field and `ImgUploader` (signup, Cloudinary test account) — M5
 - **W10** Unique name and logo — PDF p.2 — ✅ TaskFlow, `public/img/logo.svg`
-- **W11** Rich demo board simulating a real dev project (tasks, members, statuses, dates, variety); also the final presentation data — PDF p.1 — ⚠️ demo data done (C5); card UI for the new fields in M3
-- **W12** Same actions available from the task preview quick-edit pencil — PDF p.1 — ⚠️ quick edit has title, labels, due date only (see C6)
+- **W11** Rich demo board simulating a real dev project (tasks, members, statuses, dates, variety); also the final presentation data — PDF p.1 — ✅ (C1–C5)
+- **W12** Same actions available from the task preview quick-edit pencil — PDF p.1 — ✅ quick edit: title, labels, members, due date + complete, cover color
 
 PDF process items (shared Trello account, team work division, team GitHub access) do not apply: the project is developed independently.
 
 ## V – Verbal instructor feedback
 - **V1** Add more functionality — ❌
-- **V2** Improve the visual design; it currently looks AI-generated — ❌
+- **V2** Improve the visual design; it currently looks AI-generated — ⚠️ M2 restyle done; verify against Trello screenshots
 - **V3** Improve the design before "connecting the controllers" — meaning **unconfirmed**; do not base architectural decisions on any interpretation
-- **V4** Adapt the app to mobile — ❌
-- **V5** Implement authentication — ❌ (starter local login/signup exists; not secure)
+- **V4** Adapt the app to mobile — ⚠️ layouts at ≤ 750px done (board list, board, card details); touch drag and drop not verified on a device
+- **V5** Implement authentication — ⚠️ backend done (bcrypt, httpOnly cookie, authorization; `backend/`); frontend integration in M5
 
 ## C – Committed product scope (from PDF p.1; instructor status unconfirmed)
-- **C1** Checklists with progress indicators — ❌
-- **C2** Card covers and images — ❌
-- **C3** Attachments and links — ❌
-- **C4** Due-date completion status — ❌
+- **C1** Checklists with progress indicators — ✅ `TaskChecklists.jsx`; preview badge done/total
+- **C2** Card covers and images — ✅ color or image (URL / image attachment)
+- **C3** Attachments and links — ✅ `TaskAttachments.jsx`; http(s) URLs only; no file upload
+- **C4** Due-date completion status — ✅ complete / overdue / due soon
 - **C5** Rich, varied demo data covering all card features — ✅ data: 3 boards, 35 cards (PDF-style lists on b101; checklists 0%/partial/100%, color and image covers, links and image attachments, completed dates). UI for the new fields: M3
-- **C6** Quick edit consistent with card details — ⚠️
+- **C6** Quick edit consistent with card details — ✅ (see W12)
 
 ## G – Product goals
-- **G1** Pixel-perfect Trello design (major goal) — ❌
-- **G2** Professional, non-generic UI/UX — ❌
-- **G3** Responsive desktop and mobile layouts — ❌ (related to V4)
+- **G1** Pixel-perfect Trello design (major goal) — ⚠️ restyled from memory of Trello's current design; not yet compared with screenshots
+- **G2** Professional, non-generic UI/UX — ⚠️ see G1
+- **G3** Responsive desktop and mobile layouts — ⚠️ (see V4)
 - **G4** Original product features after the core experience is polished — ❌
-- **G5** Real Express backend, MongoDB persistence, secure authentication and authorization, full frontend/backend integration, deployment preparation — ❌ committed for the 2027-01-03 deadline (related to V5; contract in `docs/API.md`)
+- **G5** Real Express backend, MongoDB persistence, secure authentication and authorization, full frontend/backend integration, deployment preparation — ⚠️ backend done (24 tests); integration M5, deployment M7; committed for the 2027-01-03 deadline (related to V5; contract in `docs/API.md`)
 
 ## O – Optional enhancements
 - None yet.

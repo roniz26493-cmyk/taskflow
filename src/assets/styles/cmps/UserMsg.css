@@ -1,24 +1,23 @@
+/* Toast message, bottom-left like Trello's flags */
 .user-msg {
-    /* Bottom-right, so it never covers the header buttons */
     position: fixed;
-    bottom: 24px;
-    right: 16px;
-    z-index: 200;
-    border-radius: 6px;
-
+    bottom: var(--sp-300);
+    left: var(--sp-300);
+    z-index: 300;
     display: flex;
     align-items: center;
-
-    padding: .2em;
-    padding-inline-end: 1.5em;
-    background-color: var(--gray3);
-
-    color: white;
-    font-size: .9em;
-
+    gap: var(--sp-100);
+    max-width: calc(100vw - 32px);
+    min-height: 40px;
+    padding: var(--sp-100) var(--sp-100) var(--sp-100) var(--sp-200);
+    border-radius: var(--radius-md);
+    background-color: var(--text);
+    box-shadow: var(--shadow-overlay);
+    color: var(--text-inverse);
+    font-size: var(--fs-sm);
     opacity: 0;
-    translate: 150%;
-    transition: 600ms;
+    translate: 0 150%;
+    transition: 300ms;
 
     &.visible {
         opacity: 1;
@@ -26,19 +25,23 @@
     }
 
     &.success {
-        background-color: var(--success);
+        border-inline-start: 4px solid #4bce97;
     }
 
     &.error {
-        background-color: var(--error);
+        border-inline-start: 4px solid #f87168;
     }
 
     & button {
-        background-color: var(--gray1);
-        padding: 1px 6px;
+        margin: 0;
+        padding: 0 var(--sp-100);
         border: 0;
-        border-radius: 50%;
-        color: var(--gray4);
-    }
+        border-radius: var(--radius-md);
+        background: none;
+        color: inherit;
 
+        &:hover {
+            background-color: #ffffff29;
+        }
+    }
 }

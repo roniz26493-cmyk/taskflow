@@ -2,17 +2,17 @@
 
 - **Hard deadline:** Sunday 2027-01-03
 - **Target:** fully integrated working app by Friday 2027-01-01; Sat–Sun for stabilization, deployment, architecture study and presentation
-- **Current milestone:** M2
+- **Current milestone:** M5 (integration)
 
 ## Milestones
 Lane L = lead session (frontend, integration). Lane B = backend agent (worktree).
 
 - **M0** Docs, agent workflow, API contract — done
 - **M1** (L, Mon) Starter cleanup (W9), card model fields + demo data (C5) — done
-- **M2** (L, Mon–Tue) Design foundation: font (W3), tokens, header, board index, board page (G1, G2, V2)
-- **M3** (L, Tue) Card features: due complete (C4), checklists (C1), covers (C2), attachments and links (C3), quick edit parity (C6)
-- **M4** (L, Wed) Responsive mobile layout (V4, G3)
-- **B1** (B, Mon–Tue) Express server, MongoDB, auth with bcrypt and httpOnly cookie, users, boards with authorization, seed data (V5, G5)
+- **M2** (L, Mon) Design foundation: font (W3), tokens, header, board index, board page (G1, G2, V2) — done
+- **M3** (L, Mon) Card features: due complete (C4), checklists (C1), covers (C2), attachments and links (C3), quick edit parity (C6) — done
+- **M4** (L) Responsive mobile layout (V4, G3) — CSS done with M2/M3; device check of touch drag and drop pending
+- **B1** (B, Mon) Express server, MongoDB, auth with bcrypt and httpOnly cookie, users, boards with authorization, seed data (V5, G5) — done, merged
 - **M5** (L, Wed–Thu) Integration: `board.service.remote.js`, auth UI, remote as default, end-to-end tests
 - **M6** (L, Thu–Fri) Full regression, fixes, more functionality (V1), docs
 - **M7** (Sat–Sun) Deployment, stabilization, presentation prep
@@ -23,7 +23,9 @@ Milestone · date · commit · checks.
 - Pre-workflow development (W1–W8, W10; board management) · 2026-12-27 · `8ed65bd`…`94d823e` · lint, build, browser tests (see `PROJECT_HANDOVER.md` §10)
 - Handover documentation · 2026-12-27 · `6da247d` · –
 - M0 docs and workflow · 2026-12-28 · `eb27e26`, `ec201ab` · links and references checked
-- M1 cleanup, card fields, demo data v2 · 2026-12-28 · see git log · lint, build, upgrade tests (fresh, v0, v1 with deleted demo board, empty v1), board + modal render without console errors
+- M1 cleanup, card fields, demo data v2 · 2026-12-28 · `5290c57` · lint, build, upgrade tests (fresh, v0, v1 with deleted demo board, empty v1), board + modal render without console errors
+- B1 backend · 2026-12-28 · merge `d967758` · 24 backend tests; two independent security reviews, all findings fixed
+- M2+M3 design and card features · 2026-12-28 · see git log · lint, build, browser tests (board index, board, card details, checklist/attachment/cover/due-complete/quick edit flows, persistence, 375px layouts)
 
 ## Known issues
 - `npm audit` reports vulnerabilities in starter dependencies; `npm audit fix` not run (needs approval).
@@ -34,7 +36,12 @@ Milestone · date · commit · checks.
 - Mixed line endings: starter files CRLF, newer files LF.
 - `isStarred` is stored per board, not per user (kept to preserve the data model).
 - Browsers with saved v1 demo boards keep them; the new demo data appears only on fresh storage (or in the MongoDB seed).
-- Backend agent worktree lives in `.claude/worktrees/` (ignored by Git and ESLint).
+- Backend agent worktree lives in `.claude/worktrees/` (ignored by Git and ESLint); can be removed after B1.
+- Design is based on memory of Trello's current UI, not screenshots (G1 unverified).
+- Touch drag and drop on a real phone not tested.
+- Google Fonts needs a network connection (falls back to the system font).
+- Login cookie works only when the app runs on `localhost` (not `127.0.0.1`).
+- Image covers and attachments use external URLs (picsum.photos in demo data); no file upload.
 
 ## Blockers and open questions
 - Waiting for the MongoDB Atlas URI in `backend/.env` (developer). Backend tests use in-memory MongoDB until then.

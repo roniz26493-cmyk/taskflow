@@ -6,7 +6,7 @@
     min-height: 0;
     display: flex;
     align-items: flex-start;
-    padding: .75rem .75rem 1rem;
+    padding: var(--sp-150) 6px var(--sp-200);
     overflow: auto;
 }
 
@@ -19,7 +19,7 @@
     > li {
         flex-shrink: 0;
         display: flex;
-        margin-inline-end: .75rem;
+        margin: 0 6px;
     }
 }
 
@@ -27,62 +27,48 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 272px;
-    padding: .5rem;
-    border-radius: 12px;
-    background-color: var(--group-bg);
-    box-shadow: var(--card-shadow);
-    color: var(--group-text);
+    width: var(--list-width);
+    padding-bottom: var(--sp-100);
+    border-radius: var(--radius-xl);
+    background-color: var(--surface-list);
+    box-shadow: var(--shadow-card);
+    color: var(--text);
 
     .group-header {
         position: relative;
         display: flex;
-        align-items: center;
-        gap: .25rem;
-        padding: 0 0 .5rem .25rem;
+        align-items: flex-start;
+        gap: var(--sp-050);
+        padding: var(--sp-100) var(--sp-100) 0;
         cursor: grab;
     }
 
     &.is-dragging {
-        transform: rotate(2deg);
-        box-shadow: 0 12px 24px #091e4240;
+        transform: rotate(3deg);
+        box-shadow: var(--shadow-drag);
     }
 
-    .group-title {
-        flex: 1;
-        margin: 0;
-        padding: .3rem .5rem;
-        border-radius: 4px;
-        font-size: .875rem;
-        font-weight: 600;
-        cursor: pointer;
-        word-break: break-word;
-
-        &:hover {
-            background-color: var(--subtle-hover);
-        }
-    }
-
+    .group-title,
     .group-title-input {
         flex: 1;
         min-width: 0;
-        padding: .3rem .5rem;
-        border: none;
-        border-radius: 4px;
-        outline: 2px solid var(--focus);
-        font: inherit;
-        font-size: .875rem;
+        margin: 0;
+        padding: 6px 8px 6px 12px;
+        font-size: var(--fs-sm);
         font-weight: 600;
+        line-height: 20px;
     }
 
-    .group-count {
-        min-width: 1.4rem;
-        padding: 0 .35rem;
-        border-radius: 10px;
-        background-color: var(--subtle-hover);
-        color: var(--text-subtle);
-        font-size: .7rem;
-        text-align: center;
+    .group-title {
+        cursor: pointer;
+        word-break: break-word;
+    }
+
+    .group-title-input {
+        border: none;
+        border-radius: var(--radius-md);
+        outline: 2px solid var(--focus);
+        background-color: var(--surface);
     }
 
     .btn-group-delete {
@@ -93,44 +79,53 @@
     .btn-group-delete:focus-visible {
         opacity: 1;
     }
+
+    @media (hover: none) {
+        .btn-group-delete {
+            opacity: 1;
+        }
+    }
 }
 
 /* "+ Add a card" / "+ Add another list" */
 .btn-open-add {
     display: flex;
     align-items: center;
-    gap: .4rem;
+    gap: var(--sp-100);
     width: 100%;
+    height: 32px;
     margin: 0;
-    padding: .5rem .6rem;
+    padding: 6px 8px 6px 6px;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-lg);
     background-color: transparent;
     color: var(--text-subtle);
-    font: inherit;
-    font-size: .875rem;
+    font-size: var(--fs-sm);
+    font-weight: 500;
     text-align: start;
     cursor: pointer;
 
     &:hover {
-        background-color: var(--subtle-hover);
-        color: var(--group-text);
+        background-color: var(--surface-neutral-hover);
+        color: var(--text);
     }
 
     &.add-task-form {
-        margin-top: .5rem;
+        width: auto;
+        margin: var(--sp-100) var(--sp-100) 0;
     }
 
     &.add-group-form {
-        width: 272px;
-        padding: .75rem;
-        border-radius: 12px;
+        width: var(--list-width);
+        height: 44px;
+        padding: var(--sp-150);
+        border-radius: var(--radius-xl);
         background-color: #ffffff3d;
-        color: #fff;
+        color: var(--text-inverse);
 
         &:hover {
             background-color: #ffffff52;
-            color: #fff;
+            color: var(--text-inverse);
         }
     }
 }
@@ -138,17 +133,17 @@
 .add-item-form {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: var(--sp-100);
 
     & input,
     & textarea {
         width: 100%;
-        padding: .5rem .75rem;
+        padding: var(--sp-100) var(--sp-150);
         border: none;
-        border-radius: 8px;
-        box-shadow: var(--card-shadow);
-        font: inherit;
-        font-size: .875rem;
+        border-radius: var(--radius-lg);
+        background-color: var(--surface);
+        box-shadow: var(--shadow-card);
+        font-size: var(--fs-sm);
         resize: none;
 
         &:focus {
@@ -156,39 +151,50 @@
         }
     }
 
+    & input {
+        height: 32px;
+        padding: 6px var(--sp-150);
+        border-radius: var(--radius-md);
+        box-shadow: inset 0 0 0 1px var(--gray2);
+    }
+
+    & textarea {
+        min-height: 54px;
+    }
+
     &.add-task-form {
-        margin-top: .5rem;
+        margin: var(--sp-100) var(--sp-100) 0;
     }
 
     &.add-group-form {
-        width: 272px;
-        padding: .5rem;
-        border-radius: 12px;
-        background-color: var(--group-bg);
+        width: var(--list-width);
+        padding: var(--sp-100);
+        border-radius: var(--radius-xl);
+        background-color: var(--surface-list);
     }
 }
 
 .form-actions {
     display: flex;
     align-items: center;
-    gap: .25rem;
+    gap: var(--sp-050);
 }
 
 .add-group {
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: var(--sp-100);
+    margin: 0 6px;
 }
 
 .board-empty-msg {
-    width: 272px;
+    width: var(--list-width);
     margin: 0;
-    padding: .75rem;
-    border-radius: 12px;
-    background-color: #0000003d;
-    color: #fff;
-    font-size: .875rem;
+    padding: var(--sp-150);
+    border-radius: var(--radius-xl);
+    background-color: var(--board-overlay-strong);
+    color: var(--text-inverse);
 }
 
 /* In-page confirmation popup */
@@ -197,35 +203,24 @@
     top: 100%;
     right: 0;
     z-index: 10;
-    width: 260px;
-    padding: .75rem;
-    border-radius: 8px;
-    background-color: #fff;
-    box-shadow: 0 8px 12px #091e4226, 0 0 1px #091e424f;
-    color: var(--group-text);
-    font-size: .875rem;
-    cursor: default;
-
-    & header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: .5rem;
-    }
-
-    & h3 {
-        flex: 1;
-        margin: 0;
-        font-size: .875rem;
-        text-align: center;
-    }
+    width: 280px;
 
     & p {
-        margin: 0 0 .75rem;
+        margin: 0 0 var(--sp-150);
         color: var(--text-subtle);
     }
+}
 
-    .btn-danger {
-        width: 100%;
+/* Phones: lists are almost as wide as the screen, so the next list peeks in */
+@media (max-width: 750px) {
+    .group-list {
+        padding: var(--sp-100) var(--sp-050) var(--sp-150);
+    }
+
+    .group-preview,
+    .add-item-form.add-group-form,
+    .btn-open-add.add-group-form,
+    .board-empty-msg {
+        width: min(86vw, 300px);
     }
 }

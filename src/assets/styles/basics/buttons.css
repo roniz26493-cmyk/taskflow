@@ -1,56 +1,72 @@
-/* Shared button styles. The .btn class overrides the starter's global button style. */
+/* Shared buttons (Trello / Atlassian style) */
 .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .3rem;
+    gap: 6px;
+    height: 32px;
     margin: 0;
-    padding: .4rem .75rem;
+    padding: 0 var(--sp-150);
     border: none;
-    border-radius: 4px;
-    background-color: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: .875rem;
+    border-radius: var(--radius-md);
+    background-color: var(--surface-neutral);
+    color: var(--text);
+    font-size: var(--fs-sm);
     font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
     cursor: pointer;
-    transition: background-color .15s;
+    transition: background-color .1s;
 
     &:hover {
-        text-decoration: none;
+        background-color: var(--surface-neutral-hover);
     }
 
-    &:focus-visible {
-        outline: 2px solid var(--focus);
-        outline-offset: 1px;
+    &:active {
+        background-color: var(--surface-neutral-pressed);
+    }
+
+    &:disabled {
+        opacity: .5;
+        cursor: not-allowed;
     }
 }
 
 .btn-primary {
     background-color: var(--primary);
-    color: #fff;
+    color: var(--text-inverse);
 
     &:hover {
         background-color: var(--primary-hover);
+    }
+
+    &:active {
+        background-color: var(--primary-pressed);
+    }
+
+    &:disabled:hover {
+        background-color: var(--primary);
     }
 }
 
 .btn-danger {
     background-color: var(--danger);
-    color: #fff;
+    color: var(--text-inverse);
 
     &:hover {
         background-color: var(--danger-hover);
     }
 }
 
-.btn-subtle:hover,
-.btn-icon:hover {
-    background-color: var(--subtle-hover);
+/* Transparent until hovered */
+.btn-subtle {
+    background-color: transparent;
 }
 
 .btn-icon {
-    padding: .4rem;
+    width: 32px;
+    padding: 0;
+    background-color: transparent;
     color: var(--text-subtle);
 }
 
@@ -58,36 +74,84 @@
     width: 100%;
 }
 
-/* Color swatches (board background) */
+/* Left-aligned full-width action (menus, card details sidebar) */
+.btn-action {
+    justify-content: flex-start;
+    width: 100%;
+    gap: var(--sp-100);
+}
+
+/* Color swatches (board background, cover) */
 .color-picker {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--sp-100);
     margin: 0;
 
     .color-swatch {
-        width: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
         height: 32px;
         margin: 0;
         padding: 0;
         border: none;
-        border-radius: 4px;
-        color: #fff;
-        font-weight: 700;
+        border-radius: var(--radius-md);
+        color: var(--text-inverse);
         cursor: pointer;
 
         &:hover {
-            filter: brightness(.9);
+            box-shadow: inset 0 0 0 100px #00000026;
         }
 
         &.selected {
-            outline: 2px solid var(--group-text);
-            outline-offset: 1px;
-        }
-
-        &:focus-visible {
             outline: 2px solid var(--focus);
-            outline-offset: 1px;
+            outline-offset: 2px;
         }
     }
+}
+
+/* Popover header used by menus and popups */
+.popover-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    margin: 0 0 var(--sp-100);
+
+    & h3 {
+        margin: 0;
+        padding: 0 32px;
+        color: var(--text-subtle);
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .btn-icon {
+        position: absolute;
+        right: -4px;
+    }
+}
+
+.popover {
+    width: 304px;
+    max-width: calc(100vw - 16px);
+    padding: var(--sp-050) var(--sp-150) var(--sp-150);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-overlay);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    cursor: default;
+}
+
+.popover-label {
+    display: block;
+    margin: var(--sp-150) 0 var(--sp-050);
+    color: var(--text-subtle);
+    font-size: var(--fs-xs);
+    font-weight: 600;
 }

@@ -2,13 +2,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    min-height: 3rem;
-    padding: .5rem 1rem;
-
-    border-top: 1px solid var(--gray1);
-    color: var(--text-subtle);
-    font-size: .8rem;
+    min-height: 48px;
+    padding: var(--sp-100) var(--sp-200);
+    border-top: 1px solid var(--border);
+    color: var(--text-subtlest);
+    font-size: var(--fs-xs);
 
     & p {
         margin: 0;
