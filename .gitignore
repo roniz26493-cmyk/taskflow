@@ -7,3 +7,4 @@ dist/
 !.env.example
 src.zip
 .claude/settings.local.json
+.claude/worktrees/

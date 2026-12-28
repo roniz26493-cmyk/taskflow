@@ -31,16 +31,16 @@ board { _id, title, isStarred, createdAt, createdBy, style: { backgroundColor },
 task  { id, title, description, dueDate ("YYYY-MM-DD" or ""), labelIds[], memberIds[] }
 ```
 
-- Planned card fields (`dueComplete`, `checklists`, `cover`, `attachments`) and the backend user model are defined in `docs/API.md`.
+- Card fields `dueComplete`, `checklists`, `cover`, `attachments` (version 2) and the backend user model are defined in `docs/API.md`. Components must treat missing fields as empty (remote data).
 - New fields must get defaults in `getEmptyBoard` / `getEmptyGroup` / `getEmptyTask`, so `_addMissingFields` can upgrade older saved data.
 - `activities` is reserved and unused.
 
 ## Storage (local mode)
 - `localStorage['board']` – array of all boards
-- `localStorage['boardDemoVersion']` – demo data version (currently `1`)
+- `localStorage['boardDemoVersion']` – saved data version (currently `2`)
 - `async-storage.service.js` adds a 500 ms delay to every call to simulate a server.
-- `_createBoards()` seeds demo data on a fresh browser and upgrades older data once, keeping all existing boards and cards.
-- **Rule:** when `src/data/board.json` gets new demo boards, increase `DEMO_VERSION` in `board.service.local.js`.
+- `_createBoards()` seeds demo data on a fresh browser and upgrades older data once, keeping all existing boards and cards. Missing demo boards are added only to data from before versioning (version 0), so deleted demo boards never return.
+- **Rule:** when saved boards need new fields, add defaults to `getEmptyTask`/`getEmptyGroup`/`getEmptyBoard` and increase `DEMO_VERSION`. Browsers that already have demo boards keep their saved copies (not replaced by newer demo data).
 - **Rule:** always test storage or model changes with older saved data, not only fresh storage.
 
 ## Drag and drop

@@ -4,20 +4,25 @@
     "title": "Final Project – Task Management App",
     "isStarred": true,
     "createdAt": 1763971200000,
-    "createdBy": { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
-    "style": { "backgroundColor": "#0079bf" },
+    "createdBy": {"_id":"M100","fullname":"Roni Zabatani","imgUrl":""},
+    "style": {"backgroundColor":"#0079bf"},
     "labels": [
-      { "id": "l100", "title": "design", "color": "#ff9f1a" },
-      { "id": "l101", "title": "UI", "color": "#f2d600" },
-      { "id": "l102", "title": "frontend", "color": "#0079bf" },
-      { "id": "l103", "title": "database", "color": "#c377e0" },
-      { "id": "l104", "title": "backend", "color": "#61bd4f" },
-      { "id": "l105", "title": "security", "color": "#eb5a46" }
+      {"id":"l100","title":"design","color":"#ff9f1a"},
+      {"id":"l101","title":"UI","color":"#f2d600"},
+      {"id":"l102","title":"frontend","color":"#0079bf"},
+      {"id":"l103","title":"database","color":"#c377e0"},
+      {"id":"l104","title":"backend","color":"#61bd4f"},
+      {"id":"l105","title":"security","color":"#eb5a46"},
+      {"id":"l106","title":"testing","color":"#00c2e0"},
+      {"id":"l107","title":"docs","color":"#51e898"},
+      {"id":"l108","title":"devops","color":"#344563"},
+      {"id":"l109","title":"urgent","color":"#ff78cb"}
     ],
     "members": [
-      { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
-      { "_id": "M101", "fullname": "Dana Levi", "imgUrl": "" },
-      { "_id": "M102", "fullname": "Yossi Cohen", "imgUrl": "" }
+      {"_id":"M100","fullname":"Roni Zabatani","imgUrl":""},
+      {"_id":"M101","fullname":"Dana Levi","imgUrl":""},
+      {"_id":"M102","fullname":"Yossi Cohen","imgUrl":""},
+      {"_id":"M103","fullname":"Noa Friedman","imgUrl":""}
     ],
     "groups": [
       {
@@ -25,36 +30,111 @@
         "title": "Backlog-Server",
         "tasks": [
           {
-            "id": "T100",
-            "title": "define task data model",
-            "description": "Board, group and task entities with labels and members.",
-            "dueDate": "2026-11-24",
-            "labelIds": ["l100"],
-            "memberIds": ["M100"]
+            "id": "T107",
+            "title": "Create backend services",
+            "description": "Board, user and auth services on top of MongoDB.",
+            "dueDate": "2027-01-06",
+            "dueComplete": false,
+            "labelIds": ["l104"],
+            "memberIds": ["M102"],
+            "checklists": [
+              {
+                "id": "c100",
+                "title": "Services",
+                "todos": [
+                  {"id":"c100t0","title":"Board service","isDone":false},
+                  {"id":"c100t1","title":"User service","isDone":false},
+                  {"id":"c100t2","title":"Auth service","isDone":false}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           },
           {
-            "id": "T102",
-            "title": "Set up Express server",
+            "id": "T108",
+            "title": "Routing directory",
             "description": "",
-            "dueDate": "2027-01-05",
+            "dueDate": "",
+            "dueComplete": false,
+            "labelIds": ["l104","l102"],
+            "memberIds": ["M102"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":"https://picsum.photos/seed/taskflow-routing/640/360"},
+            "attachments": [
+              {
+                "id": "a100",
+                "name": "Express routing guide",
+                "url": "https://expressjs.com/en/guide/routing.html",
+                "isImage": false,
+                "createdAt": 1766700000000
+              }
+            ]
+          },
+          {
+            "id": "T109",
+            "title": "Socket implementation",
+            "description": "Live board updates for all members.",
+            "dueDate": "2027-01-12",
+            "dueComplete": false,
             "labelIds": ["l104"],
-            "memberIds": ["M102"]
+            "memberIds": [],
+            "checklists": [],
+            "cover": {"color":"#eb5a46","imgUrl":""},
+            "attachments": []
           },
           {
             "id": "T103",
-            "title": "Connect MongoDB",
-            "description": "Board collection, CRUD through the board service.",
+            "title": "Database implementation",
+            "description": "Board and user collections. CRUD through the services.",
             "dueDate": "",
-            "labelIds": ["l103", "l104"],
-            "memberIds": []
+            "dueComplete": false,
+            "labelIds": ["l103","l104"],
+            "memberIds": ["M102","M103"],
+            "checklists": [
+              {
+                "id": "c101",
+                "title": "Collections",
+                "todos": [
+                  {"id":"c101t0","title":"users","isDone":false},
+                  {"id":"c101t1","title":"boards","isDone":false}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": [
+              {
+                "id": "a101",
+                "name": "MongoDB Node.js driver",
+                "url": "https://www.mongodb.com/docs/drivers/node/current/",
+                "isImage": false,
+                "createdAt": 1766700000000
+              }
+            ]
           },
           {
-            "id": "T104",
-            "title": "Add authentication",
+            "id": "T110",
+            "title": "Data model approval",
             "description": "",
-            "dueDate": "",
-            "labelIds": ["l105"],
-            "memberIds": ["M101", "M102"]
+            "dueDate": "2026-12-20",
+            "dueComplete": true,
+            "labelIds": ["l103"],
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T102",
+            "title": "Create a server with Express",
+            "description": "",
+            "dueDate": "2027-01-02",
+            "dueComplete": false,
+            "labelIds": ["l104"],
+            "memberIds": ["M102"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":"https://picsum.photos/seed/taskflow-server/640/360"},
+            "attachments": []
           }
         ]
       },
@@ -63,72 +143,377 @@
         "title": "Backlog-Client",
         "tasks": [
           {
-            "id": "T101",
-            "title": "Build Board Layout",
-            "description": "Horizontal list of groups like Trello.",
-            "dueDate": "2026-11-24",
-            "labelIds": ["l102"],
-            "memberIds": ["M100"]
-          },
-          {
-            "id": "T105",
-            "title": "Task preview card",
+            "id": "T111",
+            "title": "Planning the components tree",
             "description": "",
-            "dueDate": "2026-12-30",
-            "labelIds": ["l101", "l102"],
-            "memberIds": ["M101"]
+            "dueDate": "2026-12-26",
+            "dueComplete": false,
+            "labelIds": ["l100","l102","l109"],
+            "memberIds": ["M100","M101","M103"],
+            "checklists": [],
+            "cover": {"color":"#61bd4f","imgUrl":""},
+            "attachments": []
           },
           {
-            "id": "T106",
-            "title": "Drag and drop tasks",
+            "id": "T112",
+            "title": "Add TaskDetails",
             "description": "",
             "dueDate": "",
-            "labelIds": ["l102"],
-            "memberIds": []
+            "dueComplete": false,
+            "labelIds": ["l102","l101"],
+            "memberIds": ["M101"],
+            "checklists": [
+              {
+                "id": "c102",
+                "title": "Card details",
+                "todos": [
+                  {"id":"c102t0","title":"Title and description","isDone":true},
+                  {"id":"c102t1","title":"Labels","isDone":true},
+                  {"id":"c102t2","title":"Members","isDone":false},
+                  {"id":"c102t3","title":"Checklists","isDone":false}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T113",
+            "title": "Adding npm libraries",
+            "description": "",
+            "dueDate": "",
+            "dueComplete": false,
+            "labelIds": ["l102","l108"],
+            "memberIds": [],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":"https://picsum.photos/seed/taskflow-npm/640/360"},
+            "attachments": [
+              {
+                "id": "a102",
+                "name": "hello-pangea/dnd",
+                "url": "https://github.com/hello-pangea/dnd",
+                "isImage": false,
+                "createdAt": 1766700000000
+              }
+            ]
+          },
+          {
+            "id": "T114",
+            "title": "Build basic template",
+            "description": "",
+            "dueDate": "2026-12-29",
+            "dueComplete": false,
+            "labelIds": ["l101","l100"],
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T115",
+            "title": "Implement responsive layout",
+            "description": "Lists swipe sideways on mobile, card details open full screen.",
+            "dueDate": "",
+            "dueComplete": false,
+            "labelIds": ["l101","l102"],
+            "memberIds": ["M101"],
+            "checklists": [
+              {
+                "id": "c103",
+                "title": "Breakpoints",
+                "todos": [
+                  {"id":"c103t0","title":"Board page","isDone":false},
+                  {"id":"c103t1","title":"Card details","isDone":false},
+                  {"id":"c103t2","title":"Board list","isDone":false}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":"https://picsum.photos/seed/taskflow-mobile/640/360"},
+            "attachments": []
           }
         ]
       },
       {
         "id": "G102",
-        "title": "In Progress",
+        "title": "In Development",
         "tasks": [
           {
-            "id": "T107",
-            "title": "Redux store for boards",
-            "description": "Actions, reducer and service functions for groups and tasks.",
-            "dueDate": "2026-12-28",
-            "labelIds": ["l102"],
-            "memberIds": ["M100"]
+            "id": "T116",
+            "title": "Sanity test for new component",
+            "description": "",
+            "dueDate": "2026-12-31",
+            "dueComplete": false,
+            "labelIds": ["l106"],
+            "memberIds": ["M103"],
+            "checklists": [
+              {
+                "id": "c104",
+                "title": "Tests",
+                "todos": [
+                  {"id":"c104t0","title":"Renders","isDone":true},
+                  {"id":"c104t1","title":"Handles empty data","isDone":true},
+                  {"id":"c104t2","title":"Handles errors","isDone":false}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           },
           {
-            "id": "T108",
-            "title": "Design color palette",
+            "id": "T117",
+            "title": "Functional testing for app header",
             "description": "",
+            "dueDate": "2026-12-27",
+            "dueComplete": false,
+            "labelIds": ["l106","l102"],
+            "memberIds": ["M101"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T118",
+            "title": "Connecting to PWA",
+            "description": "Install prompt and offline shell.",
             "dueDate": "",
-            "labelIds": ["l100", "l101"],
-            "memberIds": ["M101"]
+            "dueComplete": false,
+            "labelIds": ["l102","l108"],
+            "memberIds": [],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":"https://picsum.photos/seed/taskflow-phone/640/360"},
+            "attachments": [
+              {
+                "id": "a103",
+                "name": "Phone mockup",
+                "url": "https://picsum.photos/seed/taskflow-phone/640/360",
+                "isImage": true,
+                "createdAt": 1766700000000
+              }
+            ]
+          },
+          {
+            "id": "T106",
+            "title": "Drag and drop tasks",
+            "description": "",
+            "dueDate": "2026-12-27",
+            "dueComplete": true,
+            "labelIds": ["l102"],
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           }
         ]
       },
       {
         "id": "G103",
+        "title": "QA",
+        "tasks": [
+          {
+            "id": "T119",
+            "title": "Meeting with head manager for planning the code progress",
+            "description": "",
+            "dueDate": "",
+            "dueComplete": false,
+            "labelIds": ["l107"],
+            "memberIds": ["M100","M101","M102"],
+            "checklists": [],
+            "cover": {"color":"#00c2e0","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T120",
+            "title": "End-of-day code review with all members",
+            "description": "",
+            "dueDate": "2027-01-01",
+            "dueComplete": false,
+            "labelIds": ["l106"],
+            "memberIds": ["M100","M101","M102","M103"],
+            "checklists": [
+              {
+                "id": "c105",
+                "title": "Review",
+                "todos": [
+                  {"id":"c105t0","title":"Frontend","isDone":true},
+                  {"id":"c105t1","title":"Backend","isDone":true},
+                  {"id":"c105t2","title":"Docs","isDone":true}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T121",
+            "title": "Checking bugs",
+            "description": "",
+            "dueDate": "2027-01-02",
+            "dueComplete": false,
+            "labelIds": ["l105","l106"],
+            "memberIds": ["M103"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":"https://picsum.photos/seed/taskflow-bugs/640/360"},
+            "attachments": []
+          },
+          {
+            "id": "T122",
+            "title": "Advice from head manager",
+            "description": "",
+            "dueDate": "",
+            "dueComplete": false,
+            "labelIds": ["l107"],
+            "memberIds": ["M101","M102"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":"https://picsum.photos/seed/taskflow-meeting/640/360"},
+            "attachments": [
+              {
+                "id": "a104",
+                "name": "Whiteboard photo",
+                "url": "https://picsum.photos/seed/taskflow-meeting/640/360",
+                "isImage": true,
+                "createdAt": 1766700000000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G104",
         "title": "Done",
         "tasks": [
           {
-            "id": "T109",
-            "title": "Project setup with Vite",
+            "id": "T123",
+            "title": "CSS variables",
             "description": "",
-            "dueDate": "2026-11-14",
-            "labelIds": [],
-            "memberIds": ["M100"]
+            "dueDate": "2026-12-22",
+            "dueComplete": true,
+            "labelIds": ["l101"],
+            "memberIds": ["M101"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           },
           {
-            "id": "T110",
-            "title": "Write project README",
+            "id": "T124",
+            "title": "Making functions and mixins",
             "description": "",
             "dueDate": "",
-            "labelIds": [],
-            "memberIds": []
+            "dueComplete": false,
+            "labelIds": ["l102"],
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T125",
+            "title": "CSS directory",
+            "description": "",
+            "dueDate": "2026-12-21",
+            "dueComplete": true,
+            "labelIds": ["l101"],
+            "memberIds": ["M101"],
+            "checklists": [
+              {
+                "id": "c106",
+                "title": "Folders",
+                "todos": [
+                  {"id":"c106t0","title":"setup","isDone":true},
+                  {"id":"c106t1","title":"basics","isDone":true},
+                  {"id":"c106t2","title":"cmps","isDone":true},
+                  {"id":"c106t3","title":"pages","isDone":true}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T100",
+            "title": "Define task data model",
+            "description": "Board, group and task entities with labels and members.",
+            "dueDate": "2026-11-24",
+            "dueComplete": true,
+            "labelIds": ["l100","l103"],
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T101",
+            "title": "Build board layout",
+            "description": "Horizontal list of groups like Trello.",
+            "dueDate": "2026-11-24",
+            "dueComplete": true,
+            "labelIds": ["l102"],
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          }
+        ]
+      },
+      {
+        "id": "G105",
+        "title": "Ready for Production",
+        "tasks": [
+          {
+            "id": "T126",
+            "title": "Creating database with Mongo",
+            "description": "",
+            "dueDate": "2027-01-03",
+            "dueComplete": false,
+            "labelIds": ["l103","l104"],
+            "memberIds": ["M102","M103"],
+            "checklists": [],
+            "cover": {"color":"#c377e0","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T127",
+            "title": "App header",
+            "description": "",
+            "dueDate": "2026-12-25",
+            "dueComplete": true,
+            "labelIds": ["l101"],
+            "memberIds": ["M100","M101"],
+            "checklists": [
+              {
+                "id": "c107",
+                "title": "Header",
+                "todos": [
+                  {"id":"c107t0","title":"Logo","isDone":true},
+                  {"id":"c107t1","title":"Boards menu","isDone":true},
+                  {"id":"c107t2","title":"User menu","isDone":true}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
+          },
+          {
+            "id": "T104",
+            "title": "Add authentication",
+            "description": "Signup, login and logout with secure cookies.",
+            "dueDate": "2027-01-04",
+            "dueComplete": false,
+            "labelIds": ["l105","l104"],
+            "memberIds": ["M101","M102"],
+            "checklists": [
+              {
+                "id": "c108",
+                "title": "Auth",
+                "todos": [
+                  {"id":"c108t0","title":"Hash passwords","isDone":false},
+                  {"id":"c108t1","title":"Login cookie","isDone":false},
+                  {"id":"c108t2","title":"Protect board routes","isDone":false},
+                  {"id":"c108t3","title":"Login page","isDone":false}
+                ]
+              }
+            ],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           }
         ]
       }
@@ -140,15 +525,15 @@
     "title": "Personal Portfolio Website",
     "isStarred": false,
     "createdAt": 1764576000000,
-    "createdBy": { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
-    "style": { "backgroundColor": "#519839" },
+    "createdBy": {"_id":"M100","fullname":"Roni Zabatani","imgUrl":""},
+    "style": {"backgroundColor":"#519839"},
     "labels": [
-      { "id": "l200", "title": "content", "color": "#00c2e0" },
-      { "id": "l201", "title": "design", "color": "#ff9f1a" },
-      { "id": "l202", "title": "deploy", "color": "#61bd4f" },
-      { "id": "l203", "title": "urgent", "color": "#eb5a46" }
+      {"id":"l200","title":"content","color":"#00c2e0"},
+      {"id":"l201","title":"design","color":"#ff9f1a"},
+      {"id":"l202","title":"deploy","color":"#61bd4f"},
+      {"id":"l203","title":"urgent","color":"#eb5a46"}
     ],
-    "members": [{ "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" }],
+    "members": [{"_id":"M100","fullname":"Roni Zabatani","imgUrl":""}],
     "groups": [
       {
         "id": "G200",
@@ -159,16 +544,24 @@
             "title": "Dark mode toggle",
             "description": "",
             "dueDate": "",
+            "dueComplete": false,
             "labelIds": ["l201"],
-            "memberIds": []
+            "memberIds": [],
+            "checklists": [],
+            "cover": {"color":"#344563","imgUrl":""},
+            "attachments": []
           },
           {
             "id": "T201",
             "title": "Blog section",
             "description": "Short posts about projects from the course.",
             "dueDate": "",
+            "dueComplete": false,
             "labelIds": ["l200"],
-            "memberIds": []
+            "memberIds": [],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           }
         ]
       },
@@ -181,16 +574,24 @@
             "title": "Write About Me page",
             "description": "",
             "dueDate": "2027-01-10",
+            "dueComplete": false,
             "labelIds": ["l200"],
-            "memberIds": ["M100"]
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           },
           {
             "id": "T203",
             "title": "Add TaskFlow to projects",
             "description": "",
             "dueDate": "2027-01-20",
-            "labelIds": ["l200", "l203"],
-            "memberIds": ["M100"]
+            "dueComplete": false,
+            "labelIds": ["l200","l203"],
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           }
         ]
       },
@@ -203,8 +604,12 @@
             "title": "Buy domain name",
             "description": "",
             "dueDate": "2026-12-01",
+            "dueComplete": true,
             "labelIds": ["l202"],
-            "memberIds": ["M100"]
+            "memberIds": ["M100"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           }
         ]
       }
@@ -216,16 +621,16 @@
     "title": "Course Study Plan",
     "isStarred": false,
     "createdAt": 1765180800000,
-    "createdBy": { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
-    "style": { "backgroundColor": "#89609e" },
+    "createdBy": {"_id":"M100","fullname":"Roni Zabatani","imgUrl":""},
+    "style": {"backgroundColor":"#89609e"},
     "labels": [
-      { "id": "l300", "title": "React", "color": "#0079bf" },
-      { "id": "l301", "title": "Node", "color": "#61bd4f" },
-      { "id": "l302", "title": "exam", "color": "#eb5a46" }
+      {"id":"l300","title":"React","color":"#0079bf"},
+      {"id":"l301","title":"Node","color":"#61bd4f"},
+      {"id":"l302","title":"exam","color":"#eb5a46"}
     ],
     "members": [
-      { "_id": "M100", "fullname": "Roni Zabatani", "imgUrl": "" },
-      { "_id": "M103", "fullname": "Noa Friedman", "imgUrl": "" }
+      {"_id":"M100","fullname":"Roni Zabatani","imgUrl":""},
+      {"_id":"M103","fullname":"Noa Friedman","imgUrl":""}
     ],
     "groups": [
       {
@@ -237,16 +642,24 @@
             "title": "Redux middleware",
             "description": "",
             "dueDate": "",
+            "dueComplete": false,
             "labelIds": ["l300"],
-            "memberIds": []
+            "memberIds": [],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           },
           {
             "id": "T301",
             "title": "Socket.io basics",
             "description": "",
             "dueDate": "2027-01-15",
+            "dueComplete": false,
             "labelIds": ["l301"],
-            "memberIds": ["M103"]
+            "memberIds": ["M103"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           }
         ]
       },
@@ -259,16 +672,16 @@
             "title": "React Router nested routes",
             "description": "Build a small demo with params and outlets.",
             "dueDate": "2027-01-03",
+            "dueComplete": false,
             "labelIds": ["l300"],
-            "memberIds": ["M100", "M103"]
+            "memberIds": ["M100","M103"],
+            "checklists": [],
+            "cover": {"color":"","imgUrl":""},
+            "attachments": []
           }
         ]
       },
-      {
-        "id": "G302",
-        "title": "Mastered",
-        "tasks": []
-      }
+      {"id":"G302","title":"Mastered","tasks":[]}
     ],
     "activities": []
   }

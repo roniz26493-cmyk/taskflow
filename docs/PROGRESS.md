@@ -2,13 +2,13 @@
 
 - **Hard deadline:** Sunday 2027-01-03
 - **Target:** fully integrated working app by Friday 2027-01-01; Sat–Sun for stabilization, deployment, architecture study and presentation
-- **Current milestone:** M1
+- **Current milestone:** M2
 
 ## Milestones
 Lane L = lead session (frontend, integration). Lane B = backend agent (worktree).
 
 - **M0** Docs, agent workflow, API contract — done
-- **M1** (L, Mon) Starter cleanup (W9), card model fields + demo data (C4, C5 partly)
+- **M1** (L, Mon) Starter cleanup (W9), card model fields + demo data (C5) — done
 - **M2** (L, Mon–Tue) Design foundation: font (W3), tokens, header, board index, board page (G1, G2, V2)
 - **M3** (L, Tue) Card features: due complete (C4), checklists (C1), covers (C2), attachments and links (C3), quick edit parity (C6)
 - **M4** (L, Wed) Responsive mobile layout (V4, G3)
@@ -22,6 +22,8 @@ Milestone · date · commit · checks.
 
 - Pre-workflow development (W1–W8, W10; board management) · 2026-12-27 · `8ed65bd`…`94d823e` · lint, build, browser tests (see `PROJECT_HANDOVER.md` §10)
 - Handover documentation · 2026-12-27 · `6da247d` · –
+- M0 docs and workflow · 2026-12-28 · `eb27e26`, `ec201ab` · links and references checked
+- M1 cleanup, card fields, demo data v2 · 2026-12-28 · see git log · lint, build, upgrade tests (fresh, v0, v1 with deleted demo board, empty v1), board + modal render without console errors
 
 ## Known issues
 - `npm audit` reports vulnerabilities in starter dependencies; `npm audit fix` not run (needs approval).
@@ -31,6 +33,8 @@ Milestone · date · commit · checks.
 - List headers are announced as buttons (drag handle).
 - Mixed line endings: starter files CRLF, newer files LF.
 - `isStarred` is stored per board, not per user (kept to preserve the data model).
+- Browsers with saved v1 demo boards keep them; the new demo data appears only on fresh storage (or in the MongoDB seed).
+- Backend agent worktree lives in `.claude/worktrees/` (ignored by Git and ESLint).
 
 ## Blockers and open questions
 - Waiting for the MongoDB Atlas URI in `backend/.env` (developer). Backend tests use in-memory MongoDB until then.

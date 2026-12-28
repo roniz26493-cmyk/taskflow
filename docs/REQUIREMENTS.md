@@ -25,9 +25,9 @@ The source documents are kept outside the repository.
 - **W6** Full CRUDL on groups and tasks — txt l.14 — ✅
 - **W7** Drag and drop — txt l.15 — ✅
 - **W8** Main routes defined, pages rendered, component files — PDF p.2 — ✅
-- **W9** Remove unneeded starter content — PDF p.2 — ⚠️ starter leftovers remain: unused images in `public/img/`, `count` in `user.reducer.js`, `ImgUploader.jsx`
+- **W9** Remove unneeded starter content — PDF p.2 — ⚠️ removed: starter README, unused images, counter state. Remaining: starter `score` user field, `.sample-grid-layout` in `layout.css`, starter colors in `var.css` (M2). `ImgUploader` is used by signup (Cloudinary test account) and is reviewed in M5
 - **W10** Unique name and logo — PDF p.2 — ✅ TaskFlow, `public/img/logo.svg`
-- **W11** Rich demo board simulating a real dev project (tasks, members, statuses, dates, variety); also the final presentation data — PDF p.1 — ⚠️ no checklists, images, attachments or done status (see C1–C5)
+- **W11** Rich demo board simulating a real dev project (tasks, members, statuses, dates, variety); also the final presentation data — PDF p.1 — ⚠️ demo data done (C5); card UI for the new fields in M3
 - **W12** Same actions available from the task preview quick-edit pencil — PDF p.1 — ⚠️ quick edit has title, labels, due date only (see C6)
 
 PDF process items (shared Trello account, team work division, team GitHub access) do not apply: the project is developed independently.
@@ -44,7 +44,7 @@ PDF process items (shared Trello account, team work division, team GitHub access
 - **C2** Card covers and images — ❌
 - **C3** Attachments and links — ❌
 - **C4** Due-date completion status — ❌
-- **C5** Rich, varied demo data covering all card features — ⚠️ 3 boards, 19 cards; members, labels and dates only
+- **C5** Rich, varied demo data covering all card features — ✅ data: 3 boards, 35 cards (PDF-style lists on b101; checklists 0%/partial/100%, color and image covers, links and image attachments, completed dates). UI for the new fields: M3
 - **C6** Quick edit consistent with card details — ⚠️
 
 ## G – Product goals

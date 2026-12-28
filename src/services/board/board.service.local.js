@@ -2,9 +2,10 @@ import { storageService } from '../async-storage.service'
 import boardsData from '../../data/board.json'
 import { makeId, saveToStorage, loadFromStorage } from '../util.service'
 const STORAGE_KEY = 'board'
-// Bump this when new demo boards are added to board.json
+// Version of the saved data. Bump it when saved boards need an upgrade
+// (new fields). Version 2 added checklists, covers, attachments and dueComplete.
 const DEMO_VERSION_KEY = 'boardDemoVersion'
-const DEMO_VERSION = 1
+const DEMO_VERSION = 2
 
 // Background colors a user can pick for a board (Trello-like palette)
 const BOARD_COLORS = ['#0079bf', '#d29034', '#519839', '#b04632', '#89609e', '#cd5a91', '#4bbf6b', '#00aecc', '#838c91']
@@ -94,7 +95,18 @@ function getEmptyGroup() {
 }
 
 function getEmptyTask() {
-    return { id: '', title: '', description: '', dueDate: '', labelIds: [], memberIds: [] }
+    return {
+        id: '',
+        title: '',
+        description: '',
+        dueDate: '',
+        dueComplete: false,
+        labelIds: [],
+        memberIds: [],
+        checklists: [],
+        cover: { color: '', imgUrl: '' },
+        attachments: [],
+    }
 }
 
 // Groups
@@ -250,14 +262,18 @@ function _createBoards() {
     if (savedVersion >= DEMO_VERSION) return
 
     // Saved data from an older version of the app.
-    // Keep every existing board and task, only fill in missing fields
-    // and add the demo boards that are not there yet.
-    var existingIds = boards.map(board => board._id)
-    var existingTitles = boards.map(board => board.title)
-    // A demo board with the same title as a saved board is an older copy of it - skip it
-    var newDemoBoards = boardsData.filter(demoBoard =>
-        !existingIds.includes(demoBoard._id) && !existingTitles.includes(demoBoard.title)
-    )
+    // Keep every existing board and task and only fill in missing fields.
+    var newDemoBoards = []
+    // Data saved before demo versions existed also gets the demo boards that are not there yet.
+    // Later upgrades add no boards, so a demo board the user deleted does not come back.
+    if (!savedVersion) {
+        var existingIds = boards.map(board => board._id)
+        var existingTitles = boards.map(board => board.title)
+        // A demo board with the same title as a saved board is an older copy of it - skip it
+        newDemoBoards = boardsData.filter(demoBoard =>
+            !existingIds.includes(demoBoard._id) && !existingTitles.includes(demoBoard.title)
+        )
+    }
     var upgradedBoards = boards.map(_addMissingFields)
     saveToStorage(STORAGE_KEY, [...upgradedBoards, ...newDemoBoards])
     saveToStorage(DEMO_VERSION_KEY, DEMO_VERSION)
