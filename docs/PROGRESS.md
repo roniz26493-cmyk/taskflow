@@ -1,0 +1,38 @@
+# Progress
+
+- **Hard deadline:** Sunday 2027-01-03
+- **Target:** fully integrated working app by Friday 2027-01-01; Sat–Sun for stabilization, deployment, architecture study and presentation
+- **Current milestone:** M1
+
+## Milestones
+Lane L = lead session (frontend, integration). Lane B = backend agent (worktree).
+
+- **M0** Docs, agent workflow, API contract — done
+- **M1** (L, Mon) Starter cleanup (W9), card model fields + demo data (C4, C5 partly)
+- **M2** (L, Mon–Tue) Design foundation: font (W3), tokens, header, board index, board page (G1, G2, V2)
+- **M3** (L, Tue) Card features: due complete (C4), checklists (C1), covers (C2), attachments and links (C3), quick edit parity (C6)
+- **M4** (L, Wed) Responsive mobile layout (V4, G3)
+- **B1** (B, Mon–Tue) Express server, MongoDB, auth with bcrypt and httpOnly cookie, users, boards with authorization, seed data (V5, G5)
+- **M5** (L, Wed–Thu) Integration: `board.service.remote.js`, auth UI, remote as default, end-to-end tests
+- **M6** (L, Thu–Fri) Full regression, fixes, more functionality (V1), docs
+- **M7** (Sat–Sun) Deployment, stabilization, presentation prep
+
+## Done log
+Milestone · date · commit · checks.
+
+- Pre-workflow development (W1–W8, W10; board management) · 2026-12-27 · `8ed65bd`…`94d823e` · lint, build, browser tests (see `PROJECT_HANDOVER.md` §10)
+- Handover documentation · 2026-12-27 · `6da247d` · –
+
+## Known issues
+- `npm audit` reports vulnerabilities in starter dependencies; `npm audit fix` not run (needs approval).
+- Every local storage call waits 500 ms (simulated server).
+- Long lists scroll the whole board, not the list (drag-and-drop constraint).
+- Board menu "•••" does not toggle closed when clicked again.
+- List headers are announced as buttons (drag handle).
+- Mixed line endings: starter files CRLF, newer files LF.
+- `isStarred` is stored per board, not per user (kept to preserve the data model).
+
+## Blockers and open questions
+- No MongoDB available locally (no `mongod`, no Docker). Needs a MongoDB Atlas URI or an approved local install.
+- Trello reference screenshots for pixel-perfect design are not available yet.
+- Meaning of "connecting the controllers" (V3) – unconfirmed.

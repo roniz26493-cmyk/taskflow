@@ -1,0 +1,53 @@
+# Technical Specification
+
+Living technical rules. For detailed walkthroughs see `PROJECT_HANDOVER.md` §5–8 (snapshot as of `6da247d`).
+
+## Stack
+React 18, Redux 4 (`legacy_createStore`), React Redux, React Router 6, Vite, `@hello-pangea/dnd`, ESLint 8. Axios and Socket.io are present for the future backend. Exact versions: `package.json`.
+
+## Architecture
+Component → Action → Service → Storage; the action dispatches the result → Reducer → Store → components re-render.
+
+- Components never call services directly; they call actions (`src/store/actions/`).
+- `src/pages/BoardDetails.jsx` owns board, group and task handlers and passes them down as props. `TaskDetails` receives them through `<Outlet context>`.
+- `src/pages/BoardIndex.jsx` owns board creation.
+- The board service (`src/services/board/board.service.local.js`) owns the data rules as pure helpers (`getBoardWithTask`, `getBoardAfterTaskMove`, …). Helpers return new objects and never mutate their input; actions reuse them for optimistic updates.
+- `_runBoardWrite` (`board.actions.js`): updates, deletes and moves are optimistic; adds and board deletion wait for the save. The store syncs with the saved board only when no writes are pending.
+- Service writes run through a queue (`_enqueue`) so fast changes never overwrite each other.
+- Local vs remote: `VITE_REMOTE=true` selects remote user and socket services. A `board.service.remote.js` does not exist yet.
+
+## Routes (`src/RootCmp.jsx`)
+- `/` HomePage · `/board` BoardIndex · `/board/:boardId` BoardDetails
+- `/board/:boardId/:groupId/:taskId` TaskDetails modal (nested route)
+- `/user/:id` UserDetails · `/auth/login`, `/auth/signup` LoginSignup
+
+## Data model
+One board document contains its groups; each group contains its tasks. Labels and members are defined on the board; tasks store only their ids.
+
+```
+board { _id, title, isStarred, createdAt, createdBy, style: { backgroundColor },
+        labels[] { id, title, color }, members[] { _id, fullname, imgUrl },
+        groups[] { id, title, tasks[] }, activities[] }
+task  { id, title, description, dueDate ("YYYY-MM-DD" or ""), labelIds[], memberIds[] }
+```
+
+- Planned card fields (`dueComplete`, `checklists`, `cover`, `attachments`) and the backend user model are defined in `docs/API.md`.
+- New fields must get defaults in `getEmptyBoard` / `getEmptyGroup` / `getEmptyTask`, so `_addMissingFields` can upgrade older saved data.
+- `activities` is reserved and unused.
+
+## Storage (local mode)
+- `localStorage['board']` – array of all boards
+- `localStorage['boardDemoVersion']` – demo data version (currently `1`)
+- `async-storage.service.js` adds a 500 ms delay to every call to simulate a server.
+- `_createBoards()` seeds demo data on a fresh browser and upgrades older data once, keeping all existing boards and cards.
+- **Rule:** when `src/data/board.json` gets new demo boards, increase `DEMO_VERSION` in `board.service.local.js`.
+- **Rule:** always test storage or model changes with older saved data, not only fresh storage.
+
+## Drag and drop
+- `<DragDropContext onDragEnd>` in `BoardDetails`; `<Droppable type="group">` in `GroupList`; `<Droppable type="task">` per list in `TaskList` (droppable id = group id).
+- `.group-list` is the only scroll container. Card lists must not scroll on their own (the library supports one scroll parent).
+- Use margins, not `gap`, between draggables.
+
+## Conventions
+- `var` instead of `let` (course convention). Some starter files still use `const`.
+- One CSS file per component area in `src/assets/styles/cmps/`, imported by `main.css`. Variables in `setup/var.css`.

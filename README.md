@@ -1,142 +1,27 @@
-# Coding Academy React Frontend
+# TaskFlow
 
-Modern React application built with Vite, featuring a complete frontend infrastructure for teaching full-stack development.
+A Trello clone built with React, Redux and Vite as a Fullstack Coding Academy graduation project.
 
-## 🚀 Quick Start
+Boards, lists and cards with full CRUD, drag and drop, and a routable card details modal. Data is currently stored in localStorage; a backend is planned.
 
-1. Install dependencies:
+## Run
+
 ```bash
 npm install
+npm run dev              # local services (localStorage) – default
+npm run dev:remote:mac   # use a backend at localhost:3030 (macOS)
+npm run dev:remote       # same, on Windows
+npm run lint
+npm run build
 ```
 
-2. Start development server:
-```bash
-npm run dev
-```
+## Documentation
 
-## 🏗️ Project Structure
-
-```
-src/
-├── assets/
-│   └── styles/        # SCSS modules
-│       ├── basics/    # Core styles
-│       ├── cmps/      # Component styles
-│       ├── pages/     # Page styles
-│       └── setup/     # SCSS variables & mixins
-├── cmps/              # Reusable components
-├── pages/             # Route components
-├── services/          # API and utility services
-└── store/            # Redux state management
-    ├── actions/      # Action creators
-    └── reducers/     # State reducers
-```
-
-## 🎨 Components
-
-### Core Components
-- `AppHeader` - Navigation and user menu
-- `AppFooter` - Footer with service status
-- `UserMsg` - Toast notifications
-- `CarList` - Grid display of cars with actions
-- `CarFilter` - Search and filter interface
-- `ReviewList` - User reviews with CRUD
-
-### Pages
-- `CarIndex` - Main car management
-- `ReviewIndex` - Review system
-- `UserDetails` - User profile
-- `AboutUs` - Static content with nested routes
-- `Chat` - Real-time messaging
-
-## 🔄 State Management
-
-Using Redux with the following modules:
-- `carModule` - Car CRUD operations
-- `userModule` - Authentication and user data
-- `reviewModule` - Review system
-- `systemModule` - App-wide settings
-
-### Example Usage
-```jsx
-// In component:
-const cars = useSelector(state => state.carModule.cars)
-const dispatch = useDispatch()
-
-// Action dispatch:
-dispatch(loadCars())
-```
-
-## 🎯 Services
-
-### REST API Services
-- `car.service` - Car CRUD operations
-- `user.service` - Authentication & user management
-- `review.service` - Review system
-- `upload.service` - File uploads
-
-### Utility Services
-- `event-bus.service` - Pub/sub messaging
-- `socket.service` - WebSocket connection
-- `storage.service` - Local storage wrapper
-- `util.service` - Common helpers
-
-## 🎨 Styling
-
-Using SCSS modules with:
-- CSS Grid for layouts
-- Flexbox for component alignment
-- CSS Variables for theming
-- Responsive breakpoints
-- Utility classes
-
-### Example Usage
-```scss
-.car-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: .5em;
-}
-```
-
-## 🚦 Development Guidelines
-
-1. Component Structure
-```jsx
-export function MyComponent({ prop1, prop2 }) {
-    const [state, setState] = useState(null)
-    
-    useEffect(() => {
-        // Side effects here
-    }, [])
-
-    return <section className="my-component">
-        {/* JSX */}
-    </section>
-}
-```
-
-2. State Updates
-```jsx
-// Correct:
-setData(prevData => [...prevData, newItem])
-
-// Avoid:
-setData([...data, newItem])
-```
-
-## 📝 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Production build
-- `npm run preview` - Preview production build
-- `npm run test` - Run tests
-
-
-## 📄 License
-MIT
-
----
-Coding Academy - Built with ❤️ for teaching modern fullstack development
-
-
+- [Requirements](docs/REQUIREMENTS.md)
+- [Technical specification](docs/TECH_SPEC.md)
+- [API contract](docs/API.md)
+- [Design](docs/DESIGN.md)
+- [Decisions](docs/DECISIONS.md)
+- [Progress](docs/PROGRESS.md)
+- [Instructor Q&A](docs/INSTRUCTOR_QA.md)
+- [Project instructions for AI agents](CLAUDE.md)

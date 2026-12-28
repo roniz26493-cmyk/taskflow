@@ -1,37 +1,38 @@
 # TaskFlow — Project Instructions
 
-TaskFlow is a Trello clone built as a Fullstack Coding Academy graduation project.
+TaskFlow is a Trello clone built independently as a Fullstack Coding Academy graduation project.
 
-## Project goals
-- Deliver a functional Trello clone.
-- Prioritize working features over unnecessary complexity.
-- Aim to complete at least 60% of the project within three days.
-- Follow the instructor's requirements.
+## Priorities
+When requirements conflict, this order wins (tiers defined in `docs/REQUIREMENTS.md`):
+1. **W** – written instructor requirements (mandatory)
+2. **V** – verbal instructor feedback
+3. **C** – committed product scope (instructor status unconfirmed)
+4. **G** – product goals (pixel-perfect Trello design, responsive, original features, later backend and auth)
+5. **O** – optional enhancements (only with approval)
 
-## Instructor requirements — Phase 1
-- Data model and JSON demo data.
-- Application skeleton, store and relevant services.
-- CSS skeleton.
-- CRUD operations for tasks and groups.
+On any conflict, explain the trade-offs and ask for approval before proceeding.
+Never present an unconfirmed requirement or assumption as a confirmed instructor requirement.
 
-## Instructor requirements — Phase 2
-- Routable Board Details.
-- Board Header.
-- Group List.
-- Task List.
-- Task Preview.
-- Full CRUDL for groups and tasks.
-- Drag and Drop.
+## Doc map (read on demand)
+- `docs/REQUIREMENTS.md` – requirements with IDs, sources and status
+- `docs/TECH_SPEC.md` – architecture, data model, storage, drag and drop
+- `docs/API.md` – API contract and shared data model (frontend ↔ backend)
+- `docs/DESIGN.md` – design goals, tokens, breakpoints, screen specs
+- `docs/DECISIONS.md` – decision log
+- `docs/PROGRESS.md` – deadline, milestones, known issues, open questions
+- `docs/INSTRUCTOR_QA.md` – instructor Q&A (learning and presentation reference)
+- `PROJECT_HANDOVER.md` – frozen snapshot as of commit `6da247d`; do not edit. The docs above are the source of truth.
+- Instructor source documents are kept outside the repository. Never copy them into it.
 
 ## Development rules
-- Preserve the existing architecture and data model.
+- Preserve the existing course architecture (Component → Action → Service → Storage) and data model.
 - Inspect existing code before implementing changes.
 - Do not rebuild the project from scratch.
 - Follow existing React, Redux and service patterns.
 - Use `var` instead of `let`, following the course conventions.
-- Keep code simple, readable and appropriate for a junior developer.
-- Avoid unnecessary dependencies and abstractions.
-- Reuse existing components and utilities.
+- Keep code simple, readable and explainable by a junior developer.
+- Professional design and richer features must not add unnecessary architectural complexity.
+- Avoid unnecessary dependencies and abstractions. Reuse existing components and utilities.
 
 ## Safety and Git
 - Work on the `ai-development` branch.
@@ -40,13 +41,30 @@ TaskFlow is a Trello clone built as a Fullstack Coding Academy graduation projec
 - Never use destructive Git commands.
 - Never run `npm audit fix` without explicit approval.
 - Ask before installing dependencies or making major architectural changes.
-- Never push or merge without approval.
+- Local commits to `ai-development` are allowed after the milestone's verification and independent review pass.
+- Never push or merge into `main` without approval. Never install dependencies without approval.
 
-## Workflow
-- Break development into small, verifiable milestones.
-- Test implemented features.
-- Run relevant build and lint checks.
-- Fix errors introduced by your changes.
-- Report completed features, changed files, test results and remaining issues.
-- Communicate in English.
-- Keep reports concise.
+## Agents
+- **Lead (main session):** frontend development, integration, shared files (`docs/`, `CLAUDE.md`, `src/data/board.json`, data model) and commits on `ai-development`.
+- **`ui-designer`** (read-only, Sonnet): design analysis; proposes `docs/DESIGN.md` changes.
+- **`code-reviewer`** (read-only, Sonnet): independent background review of every milestone that changes code.
+- **Backend agent** (Sonnet, isolated worktree): edits only `backend/` and follows `docs/API.md` exactly. Contract changes go through the lead.
+- Subagents use Sonnet to conserve usage.
+
+## Milestone workflow (mandatory)
+1. **Plan** – requirement IDs, files, acceptance criteria. Routine decisions are made independently; ask the developer only about requirements, security, architecture or material uncertainty.
+2. **Design review** – UI milestones: follow `docs/DESIGN.md`; `ui-designer` for new screens.
+3. **Implement** – small steps.
+4. **Verify** – proportional to the change:
+   - Docs only: check links, file references and consistency.
+   - Code: `npm run lint` and `npm run build`, plus browser tests of the changed features.
+   - Storage or data model changes: also test with fresh and older (legacy) localStorage data.
+   - UI changes: also check desktop and mobile widths.
+5. **Independent review** – code changes: `code-reviewer`. Fix each finding or log it in `docs/PROGRESS.md`.
+6. **Update docs** – run the `update-docs` skill. Mandatory for every milestone.
+7. **Commit and continue** – commit locally, then start the next milestone. Report blockers immediately; report progress concisely (features, files, tests, issues).
+
+## Communication
+- Communicate in English. Keep reports concise.
+- Distinguish verified facts from assumptions and proposals.
+- Ask when requirements are unclear instead of making significant decisions independently.
