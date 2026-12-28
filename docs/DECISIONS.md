@@ -21,3 +21,7 @@ Append-only. Format: ID · date · decision — reason.
 - **D-017** · 2026-12-28 · Automatic local commits to `ai-development` after verification and review pass; push, dependency installs, major architecture and destructive operations still need approval — reduce approval stops.
 - **D-018** · 2026-12-28 · Whole-board `PUT` for group and task changes; the frontend reuses its pure helpers — keeps the backend simple and the remote service identical in shape to the local one.
 - **D-019** · 2026-12-28 · Card fields `dueComplete`, `checklists`, `cover`, `attachments`; images and attachments stored as URLs — Trello-like, no upload infrastructure needed.
+- **D-020** · 2026-12-28 · Backend in `backend/` in this repo; backend agent works on branch `ai-backend` in an isolated worktree; the lead merges it into `ai-development` locally after tests and review (never into `main`) — one repo to deploy.
+- **D-021** · 2026-12-28 · Backend dependencies approved (in `backend/` only): express, mongodb, bcrypt, cryptr, cookie-parser, cors, dotenv; dev: mongodb-memory-server — course-style stack; tests without a hosted DB.
+- **D-022** · 2026-12-28 · MongoDB Atlas free tier for development and deployment; the developer puts the URI in `backend/.env` (never committed). In-memory MongoDB until then.
+- **D-023** · 2026-12-28 · Removed `git push *` and `npm install *` from the global auto-allow list — pushes and installs must prompt.

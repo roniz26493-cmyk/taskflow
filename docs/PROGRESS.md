@@ -33,6 +33,6 @@ Milestone · date · commit · checks.
 - `isStarred` is stored per board, not per user (kept to preserve the data model).
 
 ## Blockers and open questions
-- No MongoDB available locally (no `mongod`, no Docker). Needs a MongoDB Atlas URI or an approved local install.
+- Waiting for the MongoDB Atlas URI in `backend/.env` (developer). Backend tests use in-memory MongoDB until then.
 - Trello reference screenshots for pixel-perfect design are not available yet.
 - Meaning of "connecting the controllers" (V3) – unconfirmed.
