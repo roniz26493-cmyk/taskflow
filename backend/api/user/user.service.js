@@ -100,4 +100,7 @@ async function remove(userId) {
     var collection = await getCollection('user')
     var res = await collection.deleteOne({ _id: new ObjectId(userId) })
     if (res.deletedCount === 0) throw httpError(404, 'User not found')
+    // Remove the deleted user from the members of all boards
+    var boardCollection = await getCollection('board')
+    await boardCollection.updateMany({ 'members._id': userId }, { $pull: { members: { _id: userId } } })
 }

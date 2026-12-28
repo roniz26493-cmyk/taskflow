@@ -24,6 +24,8 @@ npm run dev              # http://localhost:3030
 
 ## Scripts
 
+**Deployment:** never use `npm run dev` in deployment (with `NODE_ENV` unset it enables the dev secret fallback). Deploy with `npm start`, `NODE_ENV=production` and a real `SECRET`.
+
 - `npm start` - run the server
 - `npm run dev` - run with auto-restart
 - `npm run seed` - create demo users and boards from `../src/data/board.json`. Refuses if data exists. `npm run seed -- --reset` prints the database name, then deletes all users and boards first (refused when `NODE_ENV=production`). Needs `DEMO_PASSWORD`. Each member of the demo boards becomes a user (username = full name, lowercase, no spaces) and a user `demo` is added to every board

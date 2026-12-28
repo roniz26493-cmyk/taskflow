@@ -72,19 +72,24 @@ function _validateBoard(body, isNew) {
 }
 
 // The creator is always the first member. Every other member must be an existing user,
-// and their name and image come from the users collection (not from the client)
-async function _buildMembers(clientMembers, creator) {
+// and their name and image come from the users collection (not from the client).
+// oldMembers = the members already stored. If one of them was deleted as a user, it is dropped silently.
+// A NEW unknown member is a 400.
+async function _buildMembers(clientMembers, creator, oldMembers) {
+    var oldIds = (oldMembers || []).map(function (member) { return member._id })
     var ids = []
     clientMembers.forEach(function (member) {
         var id = member._id.toLowerCase()
         if (id !== creator._id && !ids.includes(id)) ids.push(id)
     })
-    if (ids.some(function (id) { return !isValidId(id) })) throw httpError(400, 'Unknown member')
-    var users = await userService.getByIds(ids)
+    var isNewId = function (id) { return !oldIds.includes(id) }
+    if (ids.some(function (id) { return isNewId(id) && !isValidId(id) })) throw httpError(400, 'Unknown member')
+    var users = await userService.getByIds(ids.filter(isValidId))
     var members = [creator]
     ids.forEach(function (id) {
         var user = users.find(function (u) { return u._id === id })
-        if (!user) throw httpError(400, 'Unknown member')
+        if (!user && isNewId(id)) throw httpError(400, 'Unknown member')
+        if (!user) return // an old member whose user was deleted
         members.push({ _id: user._id, fullname: user.fullname, imgUrl: user.imgUrl || '' })
     })
     return members
@@ -144,7 +149,7 @@ async function update(boardId, body, loggedinUser) {
     var toSet = {
         title: body.title.trim(),
         labels: body.labels,
-        members: await _buildMembers(body.members, stored.createdBy),
+        members: await _buildMembers(body.members, stored.createdBy, stored.members),
         groups: body.groups,
     }
     if (body.isStarred !== undefined) toSet.isStarred = body.isStarred

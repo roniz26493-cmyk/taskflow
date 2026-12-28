@@ -478,3 +478,51 @@ test('seed --reset is refused in production', function () {
     assert.notEqual(run.status, 0)
     assert.match(run.stderr, /production/)
 })
+
+test('board PUT: a deleted member user is dropped, a new unknown member is still 400', async function () {
+    var owner = await signupUser('del')
+    var gone = await signupUser('del')
+    var stay = await signupUser('del')
+    var res = await owner.call('POST', '/board', newBoard({
+        members: [
+            { _id: gone.user._id, fullname: 'x' },
+            { _id: stay.user._id, fullname: 'x' },
+        ],
+    }))
+    var board = res.data
+    assert.equal(board.members.length, 3)
+
+    // Delete the user directly in the db (the board still lists them)
+    var dbModule = await import('../services/db.service.js')
+    var { ObjectId } = await import('mongodb')
+    var users = await dbModule.getCollection('user')
+    await users.deleteOne({ _id: new ObjectId(gone.user._id) })
+
+    res = await owner.call('PUT', '/board/' + board._id, { ...board, title: 'Still saves' })
+    assert.equal(res.status, 200)
+    assert.equal(res.data.members.length, 2)
+    assert.ok(!res.data.members.some(function (m) { return m._id === gone.user._id }))
+
+    res = await owner.call('PUT', '/board/' + board._id, {
+        ...board, members: [...board.members, { _id: '507f1f77bcf86cd799439011', fullname: 'Ghost' }],
+    })
+    assert.equal(res.status, 400)
+})
+
+test('deleting a user (admin) removes them from all boards', async function () {
+    var owner = await signupUser('adm')
+    var member = await signupUser('adm')
+    var res = await owner.call('POST', '/board', newBoard({ members: [{ _id: member.user._id, fullname: 'x' }] }))
+    var board = res.data
+
+    var dbModule = await import('../services/db.service.js')
+    var { ObjectId } = await import('mongodb')
+    var users = await dbModule.getCollection('user')
+    await users.updateOne({ _id: new ObjectId(owner.user._id) }, { $set: { isAdmin: true } })
+
+    res = await owner.call('DELETE', '/user/' + member.user._id)
+    assert.equal(res.status, 200)
+    res = await owner.call('GET', '/board/' + board._id)
+    assert.equal(res.data.members.length, 1)
+    assert.equal(res.data.members[0]._id, owner.user._id)
+})
