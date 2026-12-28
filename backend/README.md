@@ -16,17 +16,17 @@ npm run dev              # http://localhost:3030
 | Var | Meaning |
 |---|---|
 | `PORT` | Server port, default `3030` |
-| `NODE_ENV` | `production` turns on secure cookies, serves `../dist` and disables CORS |
+| `NODE_ENV` | `production` serves `../dist` and disables CORS. Cookies are `secure` unless it is `development` or `test` |
 | `MONGO_URL` | MongoDB connection string (Atlas URI), default `mongodb://127.0.0.1:27017` |
 | `DB_NAME` | Database name, default `taskflow_db` |
-| `SECRET` | Encrypts the login cookie. **Required in production** (the server refuses to start without it). In dev a fallback is used and a warning is logged |
+| `SECRET` | Encrypts the login cookie. Required unless `NODE_ENV` is `development` or `test` (otherwise, including when `NODE_ENV` is unset, the server refuses to start). `npm run dev` sets `NODE_ENV=development`. Generate one: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `DEMO_PASSWORD` | Password of the demo users, used only by `npm run seed` |
 
 ## Scripts
 
 - `npm start` - run the server
 - `npm run dev` - run with auto-restart
-- `npm run seed` - create demo users and boards from `../src/data/board.json`. Refuses if data exists. `npm run seed -- --reset` deletes all users and boards first. Needs `DEMO_PASSWORD`. Each member of the demo boards becomes a user (username = full name, lowercase, no spaces) and a user `demo` is added to every board
+- `npm run seed` - create demo users and boards from `../src/data/board.json`. Refuses if data exists. `npm run seed -- --reset` prints the database name, then deletes all users and boards first (refused when `NODE_ENV=production`). Needs `DEMO_PASSWORD`. Each member of the demo boards becomes a user (username = full name, lowercase, no spaces) and a user `demo` is added to every board
 - `npm test` - node:test tests against an in-memory MongoDB (`mongodb-memory-server` downloads a mongod binary on the first run)
 
 ## Folder structure
@@ -50,6 +50,9 @@ Request flow: **route -> controller -> service -> db**. Routes pick the middlewa
 2. The cookie holds `{ _id, fullname, isAdmin }` encrypted with Cryptr and `SECRET`. It is `httpOnly`, `sameSite: lax` and `secure` in production.
 3. `requireAuth` decrypts the cookie and sets `req.loggedinUser`, or answers `401`.
 4. Boards: only members can read/update; only the creator or an admin can delete. `password` is removed in the service layer and never returned.
-5. Login throttle: after 10 failed logins for the same username within 15 minutes the server answers `429`. It is kept in memory, so it resets when the server restarts.
+5. The token expires after 7 days. On every request `requireAuth` re-reads the user from the db: a deleted user gets `401` and `isAdmin` always comes from the db.
+6. Login throttle: after 10 failed logins for the same username within 15 minutes the server answers `429`. It is per username (not per IP), kept in memory, so it resets when the server restarts. There is no rate limit on signup.
 
-In dev the frontend (`http://localhost:5173`) and the API (`http://localhost:3030`) must both use the host name `localhost`, otherwise the lax cookie is not sent.
+The login cookie only works when the app is opened on `http://localhost:5173` (the API is `http://localhost:3030`). Opening it on `127.0.0.1` will not send the cookie.
+
+Board members: the creator always stays a member; other members must be existing users and their name and image are taken from the users collection.

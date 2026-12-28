@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import Cryptr from 'cryptr'
 import { MongoMemoryServer } from 'mongodb-memory-server'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -353,7 +354,127 @@ test('seed script: refuses when data exists, --reset fills users and boards', as
 
     run = spawnSync(process.execPath, [scriptPath, '--reset'], { env: env, encoding: 'utf8' })
     assert.equal(run.status, 0, run.stderr)
+    assert.ok(run.stdout.includes('Resetting database: ' + seedDbName))
 
     run = spawnSync(process.execPath, [scriptPath, '--reset'], { env: { ...env, DEMO_PASSWORD: '' }, encoding: 'utf8' })
     assert.notEqual(run.status, 0)
+})
+
+test('login throttle is safe for __proto__ and constructor usernames', async function () {
+    var client = makeClient()
+    for (var name of ['__proto__', 'constructor']) {
+        for (var i = 0; i < 10; i++) {
+            var res = await client.call('POST', '/auth/login', { username: name, password: 'wrongpass' })
+            assert.equal(res.status, 401, name)
+        }
+        res = await client.call('POST', '/auth/login', { username: name, password: 'wrongpass' })
+        assert.equal(res.status, 429, name)
+    }
+    assert.equal(({}).count, undefined)
+    assert.equal(({}).resetAt, undefined)
+    // Names that can never exist are plain 401, and a normal user is unaffected
+    res = await client.call('POST', '/auth/login', { username: 'x', password: 'wrongpass' })
+    assert.equal(res.status, 401)
+    res = await client.call('POST', '/auth/login', { username: 'roni', password: 'secret123' })
+    assert.equal(res.status, 200)
+})
+
+test('board PUT: the creator always stays a member', async function () {
+    var owner = await signupUser('keep')
+    var other = await signupUser('keep')
+    var res = await owner.call('POST', '/board', newBoard())
+    var board = res.data
+
+    // Creator removed by a member: undone
+    res = await owner.call('PUT', '/board/' + board._id, {
+        ...board, members: [{ _id: other.user._id, fullname: 'x', imgUrl: '' }],
+    })
+    assert.equal(res.status, 200)
+    assert.equal(res.data.members[0]._id, owner.user._id)
+    assert.equal(res.data.members.length, 2)
+
+    // Empty members keeps the creator
+    res = await other.call('PUT', '/board/' + board._id, { ...board, members: [] })
+    assert.equal(res.status, 200)
+    assert.equal(res.data.members.length, 1)
+    assert.equal(res.data.members[0]._id, owner.user._id)
+    res = await owner.call('GET', '/board')
+    assert.equal(res.data.length, 1)
+})
+
+test('board PUT: members must be real users and names come from the db', async function () {
+    var owner = await signupUser('real')
+    var other = await signupUser('real')
+    var res = await owner.call('POST', '/board', newBoard())
+    var board = res.data
+
+    res = await owner.call('PUT', '/board/' + board._id, {
+        ...board, members: [{ _id: '507f1f77bcf86cd799439011', fullname: 'Ghost' }],
+    })
+    assert.equal(res.status, 400)
+    res = await owner.call('PUT', '/board/' + board._id, {
+        ...board, members: [{ _id: 'not-an-id', fullname: 'Ghost' }],
+    })
+    assert.equal(res.status, 400)
+
+    res = await owner.call('PUT', '/board/' + board._id, {
+        ...board, members: [{ _id: other.user._id, fullname: 'Forged Name', imgUrl: 'http://evil' }],
+    })
+    assert.equal(res.status, 200)
+    assert.equal(res.data.members[1].fullname, other.user.fullname)
+    assert.equal(res.data.members[1].imgUrl, other.user.imgUrl)
+
+    // Same rule on create
+    res = await owner.call('POST', '/board', newBoard({ members: [{ _id: '507f1f77bcf86cd799439011', fullname: 'Ghost' }] }))
+    assert.equal(res.status, 400)
+})
+
+test('tokens: expired token is 401, deleted user is 401, secret is required outside dev/test', async function () {
+    var user = await signupUser('tok')
+    var cryptr = new Cryptr('test-secret')
+    var payload = { _id: user.user._id, fullname: 'x', isAdmin: false }
+    async function callWith(token) {
+        var res = await fetch(baseUrl + '/api/board', { headers: { Cookie: 'loginToken=' + token } })
+        return res.status
+    }
+    assert.equal(await callWith(cryptr.encrypt(JSON.stringify({ ...payload, exp: Date.now() + 60000 }))), 200)
+    assert.equal(await callWith(cryptr.encrypt(JSON.stringify({ ...payload, exp: Date.now() - 1000 }))), 401)
+    assert.equal(await callWith(cryptr.encrypt(JSON.stringify(payload))), 401) // no exp
+
+    // isAdmin in the token is ignored: the db says this user is not an admin
+    var forged = cryptr.encrypt(JSON.stringify({ ...payload, isAdmin: true, exp: Date.now() + 60000 }))
+    var res = await fetch(baseUrl + '/api/user/' + user.user._id, { method: 'DELETE', headers: { Cookie: 'loginToken=' + forged } })
+    assert.equal(res.status, 403)
+
+    // Delete the user directly in the db: the old cookie stops working
+    var dbModule = await import('../services/db.service.js')
+    var { ObjectId } = await import('mongodb')
+    var users = await dbModule.getCollection('user')
+    await users.deleteOne({ _id: new ObjectId(user.user._id) })
+    var res2 = await user.call('GET', '/board')
+    assert.equal(res2.status, 401)
+
+    // No SECRET and NODE_ENV not development/test: refuses to start
+    var env = { ...process.env, NODE_ENV: '', SECRET: '' }
+    var run = spawnSync(process.execPath, ['-e', "import('./server.js').then(m => m.createApp())"], {
+        env: env, encoding: 'utf8', cwd: path.join(__dirname, '..'),
+    })
+    assert.notEqual(run.status, 0)
+    assert.match(run.stderr, /SECRET/)
+})
+
+test('signup password limit is in bytes (72)', async function () {
+    var client = makeClient()
+    var res = await client.call('POST', '/auth/signup', { username: 'bytes1', password: '\u05d0'.repeat(37), fullname: 'x' }) // 74 bytes
+    assert.equal(res.status, 400)
+    res = await client.call('POST', '/auth/signup', { username: 'bytes1', password: '\u05d0'.repeat(36), fullname: 'x' }) // 72 bytes
+    assert.equal(res.status, 201)
+})
+
+test('seed --reset is refused in production', function () {
+    var scriptPath = path.join(__dirname, '..', 'scripts', 'seed.js')
+    var env = { ...process.env, NODE_ENV: 'production', DB_NAME: 'taskflow_seed_prod_check', DEMO_PASSWORD: 'demopass1' }
+    var run = spawnSync(process.execPath, [scriptPath, '--reset'], { env: env, encoding: 'utf8' })
+    assert.notEqual(run.status, 0)
+    assert.match(run.stderr, /production/)
 })
