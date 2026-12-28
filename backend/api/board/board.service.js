@@ -71,6 +71,25 @@ function _validateBoard(body, isNew) {
     })
 }
 
+// The creator is always the first member. Every other member must be an existing user,
+// and their name and image come from the users collection (not from the client)
+async function _buildMembers(clientMembers, creator) {
+    var ids = []
+    clientMembers.forEach(function (member) {
+        var id = member._id.toLowerCase()
+        if (id !== creator._id && !ids.includes(id)) ids.push(id)
+    })
+    if (ids.some(function (id) { return !isValidId(id) })) throw httpError(400, 'Unknown member')
+    var users = await userService.getByIds(ids)
+    var members = [creator]
+    ids.forEach(function (id) {
+        var user = users.find(function (u) { return u._id === id })
+        if (!user) throw httpError(400, 'Unknown member')
+        members.push({ _id: user._id, fullname: user.fullname, imgUrl: user.imgUrl || '' })
+    })
+    return members
+}
+
 // ---------- CRUDL ----------
 
 // Only the boards where the user is a member, as miniBoards
@@ -96,11 +115,7 @@ async function add(body, loggedinUser) {
     var creator = await userService.getById(loggedinUser._id)
     var creatorMini = { _id: creator._id, fullname: creator.fullname, imgUrl: creator.imgUrl || '' }
 
-    // The client's members + the creator (once)
-    var members = (body.members || []).filter(function (member) {
-        return member._id !== creator._id
-    })
-    members.unshift(creatorMini)
+    var members = await _buildMembers(body.members || [], creatorMini)
 
     // Build the document from known fields only, the client can't set _id, createdAt, createdBy
     var board = {
@@ -129,7 +144,7 @@ async function update(boardId, body, loggedinUser) {
     var toSet = {
         title: body.title.trim(),
         labels: body.labels,
-        members: body.members,
+        members: await _buildMembers(body.members, stored.createdBy),
         groups: body.groups,
     }
     if (body.isStarred !== undefined) toSet.isStarred = body.isStarred

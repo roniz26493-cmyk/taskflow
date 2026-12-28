@@ -5,6 +5,7 @@ import { httpError, isValidId, isString } from '../../services/util.service.js'
 export const userService = {
     query,
     getById,
+    getByIds,
     getByUsername,
     add,
     update,
@@ -30,6 +31,13 @@ async function getById(userId) {
     var user = await collection.findOne({ _id: new ObjectId(userId) })
     if (!user) throw httpError(404, 'User not found')
     return _toClient(user)
+}
+
+// ids must all be valid ObjectId strings. Returns the users that exist
+async function getByIds(ids) {
+    var collection = await getCollection('user')
+    var users = await collection.find({ _id: { $in: ids.map(function (id) { return new ObjectId(id) }) } }).toArray()
+    return users.map(_toClient)
 }
 
 // Used only by the auth service. Returns the raw document WITH the password hash

@@ -17,6 +17,9 @@ async function main() {
         throw new Error('DEMO_PASSWORD env var is required (at least 6 chars)')
     }
     var isReset = process.argv.includes('--reset')
+    if (isReset && process.env.NODE_ENV === 'production') {
+        throw new Error('--reset is not allowed when NODE_ENV=production')
+    }
 
     var userCollection = await getCollection('user')
     var boardCollection = await getCollection('board')
@@ -26,6 +29,7 @@ async function main() {
         throw new Error('The database already has users or boards. Run with --reset to delete them first.')
     }
     if (isReset) {
+        console.log('Resetting database: ' + (process.env.DB_NAME || 'taskflow_db'))
         await userCollection.deleteMany({})
         await boardCollection.deleteMany({})
     }
