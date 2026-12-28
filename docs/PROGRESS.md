@@ -14,7 +14,7 @@ Lane L = lead session (frontend, integration). Lane B = backend agent (worktree)
 - **M4** (L) Responsive mobile layout (V4, G3) — CSS done with M2/M3; device check of touch drag and drop pending
 - **B1** (B, Mon) Express server, MongoDB, auth with bcrypt and httpOnly cookie, users, boards with authorization, seed data (V5, G5) — done, merged
 - **M5** (L, Mon) Integration: `board.service.remote.js`, auth UI, `/api` proxy, end-to-end tests — done (Atlas URI pending)
-- **M6** (L, Thu–Fri) Full regression, fixes, more functionality (V1), docs
+- **M6** (L, Mon) More functionality (V1): board filter, board sharing — done; full regression pass still to do
 - **M7** (Sat–Sun) Deployment, stabilization, presentation prep
 
 ## Done log
@@ -29,6 +29,8 @@ Milestone · date · commit · checks.
 
 - M5 integration · 2026-12-28 · see git log · lint, build, 24 backend tests, browser end-to-end on in-memory MongoDB (login errors, httpOnly cookie, boards, cards, checklist, rename, star, create board, logout, signup validation, 403 on another user's board), local mode smoke test
 
+- M6 board filter and sharing · 2026-12-28 · see git log · lint, build, browser test on the backend (keyword and due filters, clear, add/remove member saved on the server)
+
 ## Known issues
 - `npm audit` reports vulnerabilities in starter dependencies; `npm audit fix` not run (needs approval).
 - Every local storage call waits 500 ms (simulated server).
@@ -42,6 +44,7 @@ Milestone · date · commit · checks.
 - Design is based on memory of Trello's current UI, not screenshots (G1 unverified).
 - Touch drag and drop on a real phone not tested.
 - Google Fonts needs a network connection (falls back to the system font).
+- Cards cannot be dragged while a board filter is on (positions would not match the full list).
 - Image covers and attachments use external URLs (picsum.photos in demo data); no file upload.
 
 ## Blockers and open questions

@@ -29,3 +29,5 @@ Append-only. Format: ID · date · decision — reason.
 - **D-025** · 2026-12-28 · Production builds use the remote services; `npm run dev` stays local, `npm run dev:remote` uses the backend — frontend work does not need a database.
 - **D-026** · 2026-12-28 · Starter user picker replaced by username/password login and signup; `ImgUploader` (instructor's Cloudinary test account) removed; avatars use initials — security and no third-party upload account.
 - **D-027** · 2026-12-28 · Sockets disabled until real-time updates are approved (O); `backend/scripts/dev-memory.js` for database-free development.
+- **D-028** · 2026-12-28 · V1 "more functionality" first covered by core Trello features: board filter and board sharing (members) — useful with real users, no new architecture. Original features (G4) still need approval.
+- **D-029** · 2026-12-28 · Card dragging is disabled while a filter is active — drop positions of a filtered list do not match the saved list.

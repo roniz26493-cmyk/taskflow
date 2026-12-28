@@ -1,10 +1,15 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { Droppable, Draggable } from '@hello-pangea/dnd'
 import { TaskPreview } from './TaskPreview'
+import { filterTasks, isFilterActive } from '../services/board/board.util'
 
-export function TaskList({ tasks, groupId, labels, members, onUpdateTask, onRemoveTask }) {
+export function TaskList({ tasks, groupId, labels, members, filterBy, onUpdateTask, onRemoveTask }) {
   var { boardId } = useParams()
   var navigate = useNavigate()
+  // While a filter is on, only matching cards are shown and dragging is off
+  // (drop positions would not match the full list)
+  var isFiltered = isFilterActive(filterBy)
+  var shownTasks = filterTasks(tasks, filterBy)
 
   // The focused card (drag handle) opens with Enter. Space is used to drag with the keyboard.
   function onCardKeyDown(ev, taskId) {
@@ -20,8 +25,8 @@ export function TaskList({ tasks, groupId, labels, members, onUpdateTask, onRemo
           ref={provided.innerRef}
           {...provided.droppableProps}
         >
-          {tasks.map((task, idx) => (
-            <Draggable key={task.id} draggableId={task.id} index={idx}>
+          {shownTasks.map((task, idx) => (
+            <Draggable key={task.id} draggableId={task.id} index={idx} isDragDisabled={isFiltered}>
               {(provided, snapshot) => (
                 <li
                   ref={provided.innerRef}
@@ -44,7 +49,9 @@ export function TaskList({ tasks, groupId, labels, members, onUpdateTask, onRemo
             </Draggable>
           ))}
           {provided.placeholder}
-          {!tasks.length && !snapshot.isDraggingOver && <li className="task-list-empty">No cards yet</li>}
+          {!shownTasks.length && !snapshot.isDraggingOver && (
+            <li className="task-list-empty">{isFiltered && tasks.length ? 'No matching cards' : 'No cards yet'}</li>
+          )}
         </ul>
       )}
     </Droppable>

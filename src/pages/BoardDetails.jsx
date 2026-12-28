@@ -12,15 +12,19 @@ import {
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
 import { BoardHeader } from '../cmps/BoardHeader'
 import { GroupList } from '../cmps/GroupList'
+import { getEmptyFilter } from '../services/board/board.util'
 
 export function BoardDetails() {
   var { boardId } = useParams()
   var board = useSelector(storeState => storeState.boardModule.board)
   var [isNotFound, setIsNotFound] = useState(false)
+  // Board filter (keyword, members, labels, due date). Not saved.
+  var [filterBy, setFilterBy] = useState(getEmptyFilter())
   var navigate = useNavigate()
 
   useEffect(() => {
     setIsNotFound(false)
+    setFilterBy(getEmptyFilter())
     loadBoard(boardId).catch(() => {
       setIsNotFound(true)
       showErrorMsg('Cannot load board')
@@ -55,6 +59,14 @@ export function BoardDetails() {
       await updateBoard({ _id: board._id, style: { ...board.style, backgroundColor } })
     } catch (err) {
       showErrorMsg('Cannot change background')
+    }
+  }
+
+  async function onUpdateMembers(members) {
+    try {
+      await updateBoard({ _id: board._id, members })
+    } catch (err) {
+      showErrorMsg('Cannot update board members')
     }
   }
 
@@ -169,6 +181,9 @@ export function BoardDetails() {
     <section className="board-details" style={{ backgroundColor: board.style?.backgroundColor }}>
       <BoardHeader
         board={board}
+        filterBy={filterBy}
+        onSetFilter={setFilterBy}
+        onUpdateMembers={onUpdateMembers}
         onToggleStar={onToggleStar}
         onRenameBoard={onRenameBoard}
         onChangeColor={onChangeBoardColor}
@@ -179,6 +194,7 @@ export function BoardDetails() {
           groups={board.groups}
           labels={board.labels}
           members={board.members}
+          filterBy={filterBy}
           onAddGroup={onAddGroup}
           onUpdateGroup={onUpdateGroup}
           onRemoveGroup={onRemoveGroup}

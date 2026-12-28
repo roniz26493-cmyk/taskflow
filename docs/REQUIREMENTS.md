@@ -33,7 +33,7 @@ The source documents are kept outside the repository.
 PDF process items (shared Trello account, team work division, team GitHub access) do not apply: the project is developed independently.
 
 ## V – Verbal instructor feedback
-- **V1** Add more functionality — ❌
+- **V1** Add more functionality — ⚠️ added: card checklists, covers, attachments, due completion (C1–C4), board filter (keyword, members, labels, due), board sharing (add/remove members), star from the board list. More can follow
 - **V2** Improve the visual design; it currently looks AI-generated — ⚠️ M2 restyle done; verify against Trello screenshots
 - **V3** Improve the design before "connecting the controllers" — meaning **unconfirmed**; do not base architectural decisions on any interpretation
 - **V4** Adapt the app to mobile — ⚠️ layouts at ≤ 750px done (board list, board, card details); touch drag and drop not verified on a device

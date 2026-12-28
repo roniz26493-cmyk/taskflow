@@ -65,9 +65,28 @@
         color: #f5cd47;
     }
 
+    .board-header-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-100);
+        margin-inline-start: auto;
+    }
+
+    .btn-filter {
+        background-color: transparent;
+
+        &.active {
+            background-color: var(--text-inverse);
+            color: var(--text);
+
+            &:hover {
+                background-color: #ffffffd9;
+            }
+        }
+    }
+
     .board-members {
         display: flex;
-        margin: 0 var(--sp-100) 0 auto;
 
         > li + li {
             margin-inline-start: -4px;
@@ -80,7 +99,7 @@
         }
     }
 
-    .board-menu-wrapper {
+    .popover-wrapper {
         position: relative;
     }
 
@@ -92,9 +111,21 @@
             font-size: var(--fs-md);
         }
 
-        /* Show the first 3 members on phones */
-        .board-members > li:nth-child(n + 4) {
+        /* Phones: icons only, and no member list (it is in Share) */
+        .btn-text,
+        .board-members {
             display: none;
+        }
+
+        .board-header-actions {
+            gap: var(--sp-050);
+        }
+
+        .btn-share,
+        .btn-filter {
+            width: 40px;
+            height: 40px;
+            padding: 0;
         }
 
         .btn-board-header {
@@ -104,13 +135,135 @@
     }
 }
 
-/* Board menu popup (background color, delete board) */
-.board-menu {
+/* Popovers under the board header buttons */
+.board-menu,
+.board-filter,
+.board-share {
     position: absolute;
     top: calc(100% + 6px);
     right: 0;
     z-index: 30;
+    max-height: calc(100dvh - 120px);
+    overflow-y: auto;
 
+    @media (max-width: 750px) {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        max-width: none;
+        max-height: 85dvh;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+
+    & label {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-100);
+        min-height: 36px;
+        padding: 2px var(--sp-050);
+        border-radius: var(--radius-md);
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--surface-neutral);
+        }
+    }
+
+    & input {
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+    }
+
+    .member-avatar {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+
+    .filter-label {
+        flex: 1;
+        height: 28px;
+        padding: 0 var(--sp-150);
+        border-radius: var(--radius-md);
+        color: var(--text);
+        font-weight: 500;
+        line-height: 28px;
+    }
+}
+
+.filter-clear {
+    margin-top: var(--sp-150);
+}
+
+.board-share {
+    .share-results,
+    .share-members {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: var(--sp-100);
+    }
+
+    .share-empty {
+        padding: var(--sp-100);
+        color: var(--text-subtle);
+    }
+
+    .share-user {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-100);
+        width: 100%;
+        padding: var(--sp-050) var(--sp-100);
+        border: none;
+        border-radius: var(--radius-md);
+        background: none;
+        text-align: start;
+
+        &:hover {
+            background-color: var(--surface-neutral);
+        }
+
+        .share-add {
+            margin-inline-start: auto;
+            color: var(--text-link);
+            font-weight: 500;
+        }
+    }
+
+    .share-members li {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-100);
+        min-height: 40px;
+    }
+
+    .share-name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .share-role {
+        padding: 0 var(--sp-100);
+        color: var(--text-subtle);
+        font-size: var(--fs-xs);
+    }
+}
+
+.board-menu {
     & hr {
         margin: var(--sp-150) 0;
         border: none;
@@ -131,14 +284,4 @@
         box-shadow: 0 0 0 1px var(--border);
     }
 
-    @media (max-width: 750px) {
-        position: fixed;
-        top: auto;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: auto;
-        max-width: none;
-        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    }
 }

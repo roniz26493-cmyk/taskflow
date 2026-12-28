@@ -86,3 +86,7 @@ export function IconCover({ size = 14 }) {
 export function IconLink({ size = 14 }) {
   return <Icon size={size}><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></Icon>
 }
+
+export function IconFilter() {
+  return <Icon><path d="M4 6h16M7 12h10M10 18h4" /></Icon>
+}

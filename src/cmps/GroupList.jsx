@@ -2,7 +2,7 @@ import { Droppable, Draggable } from '@hello-pangea/dnd'
 import { GroupPreview } from './GroupPreview'
 import { AddItemForm } from './AddItemForm'
 
-export function GroupList({ groups, labels, members, onAddGroup, onUpdateGroup, onRemoveGroup, onAddTask, onUpdateTask, onRemoveTask }) {
+export function GroupList({ groups, labels, members, filterBy, onAddGroup, onUpdateGroup, onRemoveGroup, onAddTask, onUpdateTask, onRemoveTask }) {
   return (
     <section className="group-list">
       {/* Lists can be dragged left and right */}
@@ -17,6 +17,7 @@ export function GroupList({ groups, labels, members, onAddGroup, onUpdateGroup, 
                       group={group}
                       labels={labels}
                       members={members}
+                      filterBy={filterBy}
                       dragHandleProps={provided.dragHandleProps}
                       isDragging={snapshot.isDragging}
                       onUpdateGroup={onUpdateGroup}

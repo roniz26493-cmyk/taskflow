@@ -19,6 +19,7 @@ Component → Action → Service → Storage; the action dispatches the result �
 - API calls go to `/api` (`http.service.js`). In development Vite forwards `/api` to `localhost:3030` (`vite.config.js`), so the app and API share one origin; in production the backend serves `dist/`.
 - A `401` (except on `auth/` requests) clears the saved user and opens `/auth/login`. Failed requests never log their data (it can hold a password).
 - Sockets are not used (`IS_SOCKET_ENABLED = false` in `socket.service.js`); the backend has no socket server.
+- Board filter: state in `BoardDetails` (not saved), rules in `filterTasks()` (`board.util.js`), applied in `TaskList`. Sharing: `BoardShare` sends the new `members` with `updateBoard`; the server checks them.
 - Card helpers in `src/services/util.service.js`: `getDueStatus`, `getChecklistCounts`, `getLabelColor` (maps old Trello label colors to the current palette), `isValidUrl` (http/https only, used for every user URL).
 
 ## Routes (`src/RootCmp.jsx`)

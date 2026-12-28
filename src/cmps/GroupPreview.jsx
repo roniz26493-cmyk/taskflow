@@ -4,7 +4,7 @@ import { AddItemForm } from './AddItemForm'
 import { ConfirmBox } from './ConfirmBox'
 import { IconTrash } from './Icons'
 
-export function GroupPreview({ group, labels, members, dragHandleProps, isDragging, onUpdateGroup, onRemoveGroup, onAddTask, onUpdateTask, onRemoveTask }) {
+export function GroupPreview({ group, labels, members, filterBy, dragHandleProps, isDragging, onUpdateGroup, onRemoveGroup, onAddTask, onUpdateTask, onRemoveTask }) {
   var [isEditingTitle, setIsEditingTitle] = useState(false)
   var [titleDraft, setTitleDraft] = useState(group.title)
   var [isConfirmOpen, setIsConfirmOpen] = useState(false)
@@ -84,6 +84,7 @@ export function GroupPreview({ group, labels, members, dragHandleProps, isDraggi
         groupId={group.id}
         labels={labels}
         members={members}
+        filterBy={filterBy}
         onUpdateTask={onUpdateTask}
         onRemoveTask={onRemoveTask}
       />

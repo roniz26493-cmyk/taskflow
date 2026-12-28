@@ -1,4 +1,4 @@
-import { makeId } from '../util.service'
+import { makeId, getDueStatus } from '../util.service'
 
 // Board data rules shared by the local and the remote board service.
 // The helpers are pure: they return a new board and never change the given one.
@@ -125,4 +125,28 @@ function _getGroup(board, groupId) {
     var group = board.groups.find(group => group.id === groupId)
     if (!group) throw new Error(`Cannot find group ${groupId} in board ${board._id}`)
     return group
+}
+
+// Board filter (like Trello's "Filter" menu).
+// due: '' | 'overdue' | 'soon' | 'complete' | 'none'
+export function getEmptyFilter() {
+    return { txt: '', memberIds: [], labelIds: [], due: '' }
+}
+
+export function isFilterActive(filterBy) {
+    return !!(filterBy.txt.trim() || filterBy.memberIds.length || filterBy.labelIds.length || filterBy.due)
+}
+
+// Returns the tasks that match every part of the filter
+export function filterTasks(tasks, filterBy) {
+    if (!isFilterActive(filterBy)) return tasks
+    var txt = filterBy.txt.trim().toLowerCase()
+    return tasks.filter(task => {
+        if (txt && !(task.title || '').toLowerCase().includes(txt) && !(task.description || '').toLowerCase().includes(txt)) return false
+        if (filterBy.memberIds.length && !filterBy.memberIds.some(id => (task.memberIds || []).includes(id))) return false
+        if (filterBy.labelIds.length && !filterBy.labelIds.some(id => (task.labelIds || []).includes(id))) return false
+        if (filterBy.due === 'none') return !task.dueDate
+        if (filterBy.due && getDueStatus(task.dueDate, task.dueComplete) !== filterBy.due) return false
+        return true
+    })
 }
