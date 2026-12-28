@@ -2,17 +2,24 @@
 
 A Trello clone built with React, Redux and Vite as a Fullstack Coding Academy graduation project.
 
-Boards, lists and cards with full CRUD, drag and drop, and a routable card details modal. Data is currently stored in localStorage; a backend is planned.
+Boards, lists and cards with full CRUD, drag and drop, and a routable card details modal. Data is stored in MongoDB through an Express backend with secure login (or in localStorage for frontend-only development).
 
 ## Run
 
 ```bash
 npm install
-npm run dev              # local services (localStorage) – default
-npm run dev:remote:mac   # use a backend at localhost:3030 (macOS)
-npm run dev:remote       # same, on Windows
+npm run dev              # frontend only, data in localStorage
 npm run lint
-npm run build
+npm run build            # production build (uses the backend)
+```
+
+With the backend (Express + MongoDB, see [backend/README.md](backend/README.md)):
+
+```bash
+cd backend && npm install
+npm run dev              # needs MONGO_URL in backend/.env (MongoDB Atlas)
+# or, without a database:  DEMO_PASSWORD=<choose one> npm run dev:memory
+cd .. && npm run dev:remote   # frontend at http://localhost:5173, /api is forwarded to port 3030
 ```
 
 ## Documentation

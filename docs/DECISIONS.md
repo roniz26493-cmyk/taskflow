@@ -25,3 +25,7 @@ Append-only. Format: ID · date · decision — reason.
 - **D-021** · 2026-12-28 · Backend dependencies approved (in `backend/` only): express, mongodb, bcrypt, cryptr, cookie-parser, cors, dotenv; dev: mongodb-memory-server — course-style stack; tests without a hosted DB.
 - **D-022** · 2026-12-28 · MongoDB Atlas free tier for development and deployment; the developer puts the URI in `backend/.env` (never committed). In-memory MongoDB until then.
 - **D-023** · 2026-12-28 · Removed `git push *` and `npm install *` from the global auto-allow list — pushes and installs must prompt.
+- **D-024** · 2026-12-28 · Vite dev server proxies `/api` to the backend; the frontend always calls `/api` — one origin in dev and production, no CORS or cookie host problems.
+- **D-025** · 2026-12-28 · Production builds use the remote services; `npm run dev` stays local, `npm run dev:remote` uses the backend — frontend work does not need a database.
+- **D-026** · 2026-12-28 · Starter user picker replaced by username/password login and signup; `ImgUploader` (instructor's Cloudinary test account) removed; avatars use initials — security and no third-party upload account.
+- **D-027** · 2026-12-28 · Sockets disabled until real-time updates are approved (O); `backend/scripts/dev-memory.js` for database-free development.

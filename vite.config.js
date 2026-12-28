@@ -4,14 +4,12 @@ import react from '@vitejs/plugin-react-swc'
 // https://vitejs.dev/config/
 export default defineConfig({
 	plugins: [react()],
-	// After setting-up a backend, this can automoate the copying process of the built files:
-	// build: {
-	// 	outDir: '../backend/public',
-	// 	emptyOutDir: true,
-	// },
-	// If we want to build a local version (that uses local services)
-	// define: {
-	// 	'process.env.VITE_LOCAL': 'true'
-	// }
-
+	server: {
+		// The dev server forwards API requests to the backend (backend/, port 3030),
+		// so the app and the API share one origin and the login cookie just works.
+		proxy: {
+			'/api': 'http://localhost:3030',
+		},
+	},
+	// `npm run build` writes dist/, which the backend serves in production.
 })

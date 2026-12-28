@@ -1,6 +1,7 @@
 import io from 'socket.io-client'
 import { userService } from './user'
-const { VITE_REMOTE, DEV } = import.meta.env
+import { isRemote } from './env.service'
+const { DEV } = import.meta.env
 
 export const SOCKET_EMIT_SEND_MSG = 'chat-send-msg'
 export const SOCKET_EMIT_SET_TOPIC = 'chat-set-topic'
@@ -17,7 +18,9 @@ const SOCKET_EMIT_LOGOUT = 'unset-user-socket'
 
 const baseUrl = (process.env.NODE_ENV === 'production') ? '' : '//localhost:3030'
 
-export const socketService = (VITE_REMOTE === 'true') ? createSocketService() : createDummySocketService()
+// The backend has no socket server yet (real-time updates are optional), so the dummy socket is used
+var IS_SOCKET_ENABLED = false
+export const socketService = (isRemote && IS_SOCKET_ENABLED) ? createSocketService() : createDummySocketService()
 
 // for debugging from console
 if (DEV) window.socketService = socketService

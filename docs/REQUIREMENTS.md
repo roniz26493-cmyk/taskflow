@@ -25,7 +25,7 @@ The source documents are kept outside the repository.
 - **W6** Full CRUDL on groups and tasks — txt l.14 — ✅
 - **W7** Drag and drop — txt l.15 — ✅
 - **W8** Main routes defined, pages rendered, component files — PDF p.2 — ✅
-- **W9** Remove unneeded starter content — PDF p.2 — ⚠️ removed: starter README, images, counter state, global button style, sample grid layouts, starter palette. Remaining: starter `score` user field and `ImgUploader` (signup, Cloudinary test account) — M5
+- **W9** Remove unneeded starter content — PDF p.2 — ✅ removed starter README, images, counter, global button style, sample layouts, palette, `ImgUploader`/`upload.service` and the `score` field in the user services (`score` remains only in the unused starter `UserDetails` page and user reducer)
 - **W10** Unique name and logo — PDF p.2 — ✅ TaskFlow, `public/img/logo.svg`
 - **W11** Rich demo board simulating a real dev project (tasks, members, statuses, dates, variety); also the final presentation data — PDF p.1 — ✅ (C1–C5)
 - **W12** Same actions available from the task preview quick-edit pencil — PDF p.1 — ✅ quick edit: title, labels, members, due date + complete, cover color
@@ -37,7 +37,7 @@ PDF process items (shared Trello account, team work division, team GitHub access
 - **V2** Improve the visual design; it currently looks AI-generated — ⚠️ M2 restyle done; verify against Trello screenshots
 - **V3** Improve the design before "connecting the controllers" — meaning **unconfirmed**; do not base architectural decisions on any interpretation
 - **V4** Adapt the app to mobile — ⚠️ layouts at ≤ 750px done (board list, board, card details); touch drag and drop not verified on a device
-- **V5** Implement authentication — ⚠️ backend done (bcrypt, httpOnly cookie, authorization; `backend/`); frontend integration in M5
+- **V5** Implement authentication — ✅ signup/login/logout pages, bcrypt, httpOnly cookie, board authorization; tested end to end
 
 ## C – Committed product scope (from PDF p.1; instructor status unconfirmed)
 - **C1** Checklists with progress indicators — ✅ `TaskChecklists.jsx`; preview badge done/total
@@ -52,7 +52,7 @@ PDF process items (shared Trello account, team work division, team GitHub access
 - **G2** Professional, non-generic UI/UX — ⚠️ see G1
 - **G3** Responsive desktop and mobile layouts — ⚠️ (see V4)
 - **G4** Original product features after the core experience is polished — ❌
-- **G5** Real Express backend, MongoDB persistence, secure authentication and authorization, full frontend/backend integration, deployment preparation — ⚠️ backend done (24 tests); integration M5, deployment M7; committed for the 2027-01-03 deadline (related to V5; contract in `docs/API.md`)
+- **G5** Real Express backend, MongoDB persistence, secure authentication and authorization, full frontend/backend integration, deployment preparation — ⚠️ backend and integration done (24 backend tests, end-to-end browser test on in-memory MongoDB); Atlas connection and deployment (M7) pending; committed for the 2027-01-03 deadline (related to V5; contract in `docs/API.md`)
 
 ## O – Optional enhancements
 - None yet.

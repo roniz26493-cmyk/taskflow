@@ -1,5 +1,7 @@
-import { boardService } from '../../services/board/board.service.local'
+import { boardService } from '../../services/board'
 import { store } from '../store'
+import { isRemote } from '../../services/env.service'
+import { userService } from '../../services/user'
 import { ADD_BOARD, REMOVE_BOARD, SET_BOARDS, SET_BOARD, UPDATE_BOARD } from '../reducers/board.reducer'
 
 export async function loadBoards() {
@@ -146,6 +148,9 @@ var gPendingWrites = 0
 // so the browser asks "Leave site? Changes may not be saved" in that short window.
 window.addEventListener('beforeunload', ev => {
     if (!gPendingWrites) return
+    // With the backend, a logged-out user (e.g. the login expired) cannot save anyway:
+    // go to the login page without asking
+    if (isRemote && !userService.getLoggedinUser()) return
     ev.preventDefault()
     ev.returnValue = ''
 })

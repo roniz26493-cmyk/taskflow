@@ -14,7 +14,11 @@ Component → Action → Service → Storage; the action dispatches the result �
 - The board service (`src/services/board/board.service.local.js`) owns the data rules as pure helpers (`getBoardWithTask`, `getBoardAfterTaskMove`, …). Helpers return new objects and never mutate their input; actions reuse them for optimistic updates.
 - `_runBoardWrite` (`board.actions.js`): updates, deletes and moves are optimistic; adds and board deletion wait for the save. The store syncs with the saved board only when no writes are pending.
 - Service writes run through a queue (`_enqueue`) so fast changes never overwrite each other.
-- Local vs remote: `VITE_REMOTE=true` selects remote user and socket services. A `board.service.remote.js` does not exist yet (M5).
+- Local vs remote: `src/services/env.service.js` sets `isRemote` (production build, `npm run dev:remote`, or `VITE_REMOTE=true`). `services/board/index.js` and `services/user/index.js` pick the local or remote service; both have the same functions.
+- `board.util.js` holds the shared data rules (empty entities, colors, pure helpers). `board.service.remote.js` reads the board, applies a helper and `PUT`s the whole board, through its own write queue.
+- API calls go to `/api` (`http.service.js`). In development Vite forwards `/api` to `localhost:3030` (`vite.config.js`), so the app and API share one origin; in production the backend serves `dist/`.
+- A `401` (except on `auth/` requests) clears the saved user and opens `/auth/login`. Failed requests never log their data (it can hold a password).
+- Sockets are not used (`IS_SOCKET_ENABLED = false` in `socket.service.js`); the backend has no socket server.
 - Card helpers in `src/services/util.service.js`: `getDueStatus`, `getChecklistCounts`, `getLabelColor` (maps old Trello label colors to the current palette), `isValidUrl` (http/https only, used for every user URL).
 
 ## Routes (`src/RootCmp.jsx`)
@@ -55,6 +59,8 @@ task  { id, title, description, dueDate ("YYYY-MM-DD" or ""), labelIds[], member
 - Auth: bcrypt (10 rounds); httpOnly `loginToken` cookie with Cryptr-encrypted `{ _id, fullname, isAdmin, exp }` (7 days); `requireAuth` re-reads the user on every request. `SECRET` required outside development/test.
 - Authorization: board read/update for members, delete for creator or admin. The creator always stays a member; other members must be existing users.
 - Tests: `cd backend && npm test` (node:test + in-memory MongoDB).
+- `npm run dev:memory` runs the API on an in-memory MongoDB seeded with the demo data (development only, data is lost on exit).
+- Local mode users (`user.service.local.js`) keep plain-text passwords in localStorage: development only, not secure.
 
 ## Conventions
 - `var` instead of `let` (course convention). Some starter files still use `const`.

@@ -1,4 +1,5 @@
-const { DEV, VITE_REMOTE } = import.meta.env
+import { isRemote } from '../env.service'
+const { DEV } = import.meta.env
 
 import { userService as local } from './user.service.local'
 import { userService as remote } from './user.service.remote'
@@ -8,16 +9,13 @@ function getEmptyUser() {
         username: '', 
         password: '', 
         fullname: '',
-        isAdmin: false,
-        score: 100,
     }
 }
 
-// Local services are the default. Set VITE_REMOTE=true to use a real backend.
-const service = (VITE_REMOTE === 'true') ? remote : local
+// Local services (localStorage) or the real backend, see env.service.js
+const service = isRemote ? remote : local
 export const userService = { ...service, getEmptyUser }
 
-// Easy access to this service from the dev tools console
-// when using script - dev / dev:local
+// Easy access to this service from the dev tools console (development only)
 
 if(DEV) window.userService = userService

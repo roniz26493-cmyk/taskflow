@@ -2,7 +2,7 @@
 
 - **Hard deadline:** Sunday 2027-01-03
 - **Target:** fully integrated working app by Friday 2027-01-01; Sat–Sun for stabilization, deployment, architecture study and presentation
-- **Current milestone:** M5 (integration)
+- **Current milestone:** M6 (regression, V1 functionality)
 
 ## Milestones
 Lane L = lead session (frontend, integration). Lane B = backend agent (worktree).
@@ -13,7 +13,7 @@ Lane L = lead session (frontend, integration). Lane B = backend agent (worktree)
 - **M3** (L, Mon) Card features: due complete (C4), checklists (C1), covers (C2), attachments and links (C3), quick edit parity (C6) — done
 - **M4** (L) Responsive mobile layout (V4, G3) — CSS done with M2/M3; device check of touch drag and drop pending
 - **B1** (B, Mon) Express server, MongoDB, auth with bcrypt and httpOnly cookie, users, boards with authorization, seed data (V5, G5) — done, merged
-- **M5** (L, Wed–Thu) Integration: `board.service.remote.js`, auth UI, remote as default, end-to-end tests
+- **M5** (L, Mon) Integration: `board.service.remote.js`, auth UI, `/api` proxy, end-to-end tests — done (Atlas URI pending)
 - **M6** (L, Thu–Fri) Full regression, fixes, more functionality (V1), docs
 - **M7** (Sat–Sun) Deployment, stabilization, presentation prep
 
@@ -26,6 +26,8 @@ Milestone · date · commit · checks.
 - M1 cleanup, card fields, demo data v2 · 2026-12-28 · `5290c57` · lint, build, upgrade tests (fresh, v0, v1 with deleted demo board, empty v1), board + modal render without console errors
 - B1 backend · 2026-12-28 · merge `d967758` · 24 backend tests; two independent security reviews, all findings fixed
 - M2+M3 design and card features · 2026-12-28 · see git log · lint, build, browser tests (board index, board, card details, checklist/attachment/cover/due-complete/quick edit flows, persistence, 375px layouts)
+
+- M5 integration · 2026-12-28 · see git log · lint, build, 24 backend tests, browser end-to-end on in-memory MongoDB (login errors, httpOnly cookie, boards, cards, checklist, rename, star, create board, logout, signup validation, 403 on another user's board), local mode smoke test
 
 ## Known issues
 - `npm audit` reports vulnerabilities in starter dependencies; `npm audit fix` not run (needs approval).
@@ -40,7 +42,6 @@ Milestone · date · commit · checks.
 - Design is based on memory of Trello's current UI, not screenshots (G1 unverified).
 - Touch drag and drop on a real phone not tested.
 - Google Fonts needs a network connection (falls back to the system font).
-- Login cookie works only when the app runs on `localhost` (not `127.0.0.1`).
 - Image covers and attachments use external URLs (picsum.photos in demo data); no file upload.
 
 ## Blockers and open questions

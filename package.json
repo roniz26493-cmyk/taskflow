@@ -5,10 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:local": "vite",
-    "dev:local:mac": "vite",
-    "dev:remote": "set VITE_REMOTE=true&&vite",
-    "dev:remote:mac": "export VITE_REMOTE=true && vite",
+    "dev:remote": "vite --mode remote",
     "build": "vite build",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview"

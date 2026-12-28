@@ -1,8 +1,8 @@
 import Axios from 'axios'
 
-const BASE_URL = process.env.NODE_ENV === 'production'
-    ? '/api/'
-    : '//localhost:3030/api/'
+// Same origin in production (the backend serves the app) and in development
+// (the Vite dev server forwards /api to the backend, see vite.config.js)
+const BASE_URL = '/api/'
 
 
 const axios = Axios.create({ withCredentials: true })
@@ -32,11 +32,13 @@ async function ajax(endpoint, method = 'GET', data = null) {
         const res = await axios(options)
         return res.data
     } catch (err) {
-        console.log(`Had Issues ${method}ing to the backend, endpoint: ${endpoint}, with data: `, data)
-        console.dir(err)
-        if (err.response && err.response.status === 401) {
+        // The request data is not logged: it can hold a password
+        console.log(`Request failed: ${method} ${endpoint}`, err.response ? err.response.status : err.message)
+        // Not logged in (or the login expired): forget the saved user and go to the login page.
+        // A failed login itself also answers 401, so auth requests are left to the page.
+        if (err.response && err.response.status === 401 && !endpoint.startsWith('auth/')) {
             sessionStorage.clear()
-            window.location.assign('/')
+            if (!window.location.pathname.startsWith('/auth')) window.location.assign('/auth/login?expired=1')
         }
         throw err
     }

@@ -3,7 +3,7 @@ import { ColorPicker } from './ColorPicker'
 import { ConfirmBox } from './ConfirmBox'
 import { IconClose, IconTrash } from './Icons'
 import { usePopoverClose } from '../customHooks/usePopoverClose'
-import { boardService } from '../services/board/board.service.local'
+import { boardService } from '../services/board'
 
 // Board menu (opened from the board header): change background, delete board
 export function BoardMenu({ board, onChangeColor, onRemoveBoard, onClose }) {

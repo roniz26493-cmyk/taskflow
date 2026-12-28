@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { ColorPicker } from './ColorPicker'
 import { IconClose } from './Icons'
 import { usePopoverClose } from '../customHooks/usePopoverClose'
-import { boardService } from '../services/board/board.service.local'
+import { boardService } from '../services/board'
 
 // Trello-like "Create board" popup: preview, background color and title
 export function BoardCreate({ onCreate, onClose, isCreating }) {

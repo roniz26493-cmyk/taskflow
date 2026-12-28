@@ -1,52 +1,82 @@
+.login-page {
+    display: flex;
+    justify-content: center;
+    padding: 48px 0;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    padding: var(--sp-400) 40px;
+    border-radius: var(--radius-md);
+    background-color: var(--surface);
+    box-shadow: 0 0 10px #091e421a;
+
+    .login-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-100);
+        margin-bottom: var(--sp-300);
+        color: var(--text-subtle);
+        font-size: 26px;
+        font-weight: 700;
+
+        .icon {
+            color: var(--primary);
+        }
+    }
+
+    @media (max-width: 480px) {
+        padding: var(--sp-300) var(--sp-200);
+        box-shadow: none;
+    }
+}
+
 .login-form,
 .signup-form {
-	display: grid;
-	width: min(80%, 300px);
-	margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-150);
 
-	padding: 1em;
-	background-color: var(--surface);
-	border-radius: var(--radius-lg);
-	box-shadow: var(--shadow-overlay);
-}
+    & h1 {
+        margin: 0 0 var(--sp-100);
+        color: var(--text);
+        font-size: var(--fs-md);
+        font-weight: 600;
+        text-align: center;
+    }
 
-.signup-form {
-	>input {
-		width: 100%;
-		margin: 0.4em 0;
-	}
+    .input {
+        height: 40px;
+    }
 
-	.admin-toggle {
-		display: flex;
-		align-items: center;
-		justify-self: start;
+    .btn-block {
+        height: 40px;
+        margin-top: var(--sp-050);
+    }
 
-		>span {
-			font-size: .8em;
-		}
-	}
-}
+    .login-error {
+        margin: 0;
+        padding: var(--sp-100) var(--sp-150);
+        border-radius: var(--radius-md);
+        background-color: var(--due-overdue-bg);
+        color: var(--due-overdue-text);
+    }
 
-.login-page nav {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 2em;
+    .login-switch {
+        margin: var(--sp-150) 0 0;
+        padding-top: var(--sp-200);
+        border-top: 1px solid var(--border);
+        color: var(--text-subtle);
+        text-align: center;
 
-	margin-block: 100px 0.5em;
+        & a {
+            color: var(--text-link);
 
-
-	> a {
-		font-size: 0.8em;
-		color: var(--text-subtle);
-
-		&:hover {
-			color: var(--text);
-		}
-
-		&.active {
-			text-decoration: underline;
-			color: var(--primary);
-		}
-	}
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
 }
